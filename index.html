@@ -49,7 +49,7 @@
       <button id="createTable" class="primary sidebar-create">+ Nova tabela</button>
       <button id="importData" class="subtle sidebar-create">Importar dados</button>
       <div id="tableList" class="tables" aria-live="polite"><p>Carregando…</p></div>
-      <div class="sidebar-bottom"><span class="dot connected"></span><span>SQLite local · sessão privada</span><div id="sqliteVersion"></div><small id="appVersion" class="app-version">v1.0.1</small></div>
+      <div class="sidebar-bottom"><span class="dot connected"></span><span>SQLite local · sessão privada</span><div id="sqliteVersion"></div><small id="appVersion" class="app-version">v1.0.2</small></div>
     </aside>
     <div id="sidebarResize" class="sidebar-resize" role="separator" aria-label="Redimensionar explorador" aria-orientation="vertical" tabindex="0" aria-valuemin="250" aria-valuemax="640" aria-valuenow="350"></div>
     <section class="main">
@@ -57,7 +57,7 @@
       <div class="context-help" aria-label="Ajuda contextual"><strong>ⓘ Ajuda rápida</strong><span id="helpDetail">Passe o mouse sobre um controle ou selecione-o pelo teclado para saber o que faz.</span></div>
       <div class="page-heading"><div><h1>Console SQL</h1><p>Escreva consultas, crie tabelas e manipule seu banco SQLite.</p></div><span class="kbd desktop">Ctrl + Enter</span></div>
       <section id="visualPanel" class="panel visual-panel" hidden>
-        <div class="panel-heading visual-top"><div><span class="panel-title" id="visualTitle">Dados da tabela</span><span class="filetag" id="visualCount"></span></div><div class="visual-actions"><button id="addRow" class="primary">+ Novo registro</button><button id="addColumn">+ Coluna</button><button id="manageColumns">Estrutura</button><button id="exportTable">Exportar dados</button></div></div>
+        <div class="panel-heading visual-top"><div><span class="panel-title table-title" id="visualTitle" tabindex="0" title="Duplo clique para renomear a tabela">Dados da tabela</span><span class="filetag" id="visualCount"></span></div><div class="visual-actions"><button id="addRow" class="primary">+ Novo registro</button><button id="addColumn">+ Coluna</button><button id="manageColumns">Estrutura</button><button id="manageKeys" title="Configurar chaves primárias, UNIQUE e relacionamentos">🔗 Chaves</button><button id="exportTable">Exportar dados</button></div></div>
         <form id="tableFilter" class="table-filter">
           <label><span>Coluna</span><select id="filterColumn" aria-label="Coluna do filtro"></select></label>
           <label><span>Condição</span><select id="filterOperator" aria-label="Condição do filtro"><option value="contains">Contém</option><option value="equals">Igual a</option><option value="starts">Começa com</option><option value="gt">Maior que</option><option value="lt">Menor que</option><option value="null">É NULL</option><option value="notnull">Não é NULL</option></select></label>
@@ -158,6 +158,7 @@
   <script src="Shared/DataFormats/vendor/exceljs.min.js"></script>
   <script src="Shared/DataFormats/DataFormats.js"></script>
   <script src="Modules/DatabaseManager/TableOperations.js"></script>
+  <script src="Modules/DatabaseManager/SchemaRelations.js"></script>
   <script src="Modules/DatabaseManager/VisualEditor.js"></script>
   <script src="Modules/DataTransfer/DataTransfer.js"></script>
   <script src="Modules/DatabaseManager/SidebarResize.js"></script>

@@ -4,7 +4,7 @@
 
 Gerenciador visual de bancos SQLite que funciona diretamente no navegador, sem instalação, servidor ou conexão com a internet. Desenvolvido em HTML, CSS e JavaScript, utiliza o SQLite real por meio do SQL.js (WebAssembly).
 
-**Versão documentada:** 1.0.1 · Interface em português (Brasil).
+**Versão documentada:** 1.0.2 · Interface em português (Brasil).
 
 ## Sumário
 
@@ -26,6 +26,7 @@ Gerenciador visual de bancos SQLite que funciona diretamente no navegador, sem i
 
 - Criação, abertura e gerenciamento de múltiplos bancos na mesma sessão.
 - Editor visual de tabelas, colunas e registros, com filtros e paginação.
+- Renomeação por duplo clique e editor de PK, UNIQUE, AUTOINCREMENT e FK, inclusive chaves compostas.
 - Console SQL com execução de consultas e comandos SQLite.
 - Importação e exportação Excel, CSV, JSON e TXT.
 - Salvamento automático em arquivos físicos vinculados, quando suportado pelo navegador.
@@ -69,6 +70,22 @@ O explorador permite alternar entre bancos. Antes da troca, o SQ1 tenta resolver
 3. Use **+ Novo registro** para inserir dados; dê duplo clique em uma célula para editar e pressione Enter para confirmar.
 4. Use as ações da linha para clonar ou excluir registros. A clonagem gera novos IDs automáticos quando aplicável; chaves manuais precisam ser informadas.
 5. Use **+ Coluna** ou **Estrutura** para gerenciar colunas. Um duplo clique no cabeçalho permite renomeá-las.
+
+Dê duplo clique no **nome da tabela**, ao lado da quantidade de registros, para renomeá-la. As referências compatíveis são atualizadas pelo SQLite.
+
+### Chaves e relacionamentos
+
+Clique em **Chaves** ou na corrente 🔗 do cabeçalho de uma coluna. Selecione a restrição, as colunas locais e confirme. Para FK, selecione a tabela de destino e uma chave primária ou UNIQUE completa. Para chaves compostas, a ordem das colunas locais é a ordem em que aparecem na tabela; confira a correspondência com a chave de destino. As ações ON DELETE e ON UPDATE são opcionais (padrão NO ACTION). CASCADE pode alterar ou remover registros relacionados em operações futuras.
+
+| Indicador | Significado |
+| --- | --- |
+| 🔑 PK | Chave primária |
+| U | Índice/restrição UNIQUE (pode ser composta) |
+| 🔗 FK | Chave estrangeira; passe o mouse para ver a referência |
+| ROWID | Coluna INTEGER PRIMARY KEY, alias do identificador interno |
+| AI | AUTOINCREMENT, disponível para uma única coluna INTEGER PRIMARY KEY |
+
+UNIQUE é criado por índice. Para adicionar PK, FK ou AUTOINCREMENT a uma tabela existente, o SQLite precisa reconstruí-la. O SQ1 executa o lote em uma cópia, conserva os dados, índices explícitos e sequência AUTOINCREMENT existente e rejeita falhas. A adição de uma PK INTEGER pode alterar ROWIDs antigos. Tabelas com chaves de entrada, autorreferências, views ou triggers no banco, estruturas especiais (STRICT, WITHOUT ROWID, geradas ou virtuais) e DDL não suportado requerem migração SQL manual. Não há remoção automática de chaves nem substituição de PK existente. Exporte um backup antes de fazer alterações estruturais.
 
 A exclusão de colunas verifica dependências. Índices explícitos podem ser removidos após confirmação; dependências complexas exigem uma migração SQL planejada.
 

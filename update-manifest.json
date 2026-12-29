@@ -3,8 +3,8 @@
   "product": "SQ1",
   "repository": "GilbertoShimokawaFalcao/SQ1",
   "channel": "main",
-  "version": "1.0.1",
-  "notes": "Verificador de atualizações do SQ1. Consulta silenciosa da main e instalação sob autorização.",
+  "version": "1.0.2",
+  "notes": "Renomeação de tabelas por duplo clique e editor visual de chaves e relacionamentos.",
   "files": [
     {
       "path": "Modules/DataTransfer/DataTransfer.js",
@@ -18,8 +18,13 @@
     },
     {
       "path": "Modules/DatabaseManager/Interaction.js",
-      "size": 9423,
-      "sha256": "185a9fcb82200876b4a8b2ae080e3ce61b2d8274fc55336a56cfc5ebd32b7fc8"
+      "size": 9447,
+      "sha256": "bd09047fd8a35738787f4b8eb62942d57dd972fd015a9555893c535ea82b4fc7"
+    },
+    {
+      "path": "Modules/DatabaseManager/SchemaRelations.js",
+      "size": 8502,
+      "sha256": "3a7d30fda6693e8838e5289274b287a63a25d14f7415b1a17226d04bd3e4dc23"
     },
     {
       "path": "Modules/DatabaseManager/SidebarResize.js",
@@ -33,8 +38,8 @@
     },
     {
       "path": "Modules/DatabaseManager/VisualEditor.js",
-      "size": 22902,
-      "sha256": "c9660b71fcdfdbf6581d1338e661baee7ce1b993623f197acccc7bd700a1002e"
+      "size": 29181,
+      "sha256": "843f2f043430fa1cf87438129f679bbf3f8c13f5d97915a81cac099932991c5e"
     },
     {
       "path": "Modules/DatabaseManager/script.js",
@@ -43,8 +48,8 @@
     },
     {
       "path": "Modules/DatabaseManager/style.css",
-      "size": 15775,
-      "sha256": "cd25f4a69097b713ca511476ca4dd731dee209a9e6e39e1dbe24710ecbdea5f7"
+      "size": 16495,
+      "sha256": "d24598bd35284f667643e00c0f24fde10ee998e32ac0a444505a0222a9dd2ef1"
     },
     {
       "path": "Modules/Updater/AutoUpdater.js",
@@ -59,7 +64,7 @@
     {
       "path": "Modules/Updater/Version.js",
       "size": 77,
-      "sha256": "a7c2935a324dc2d3c315cc777173c2b6aaa51a321b4a34e9d8288c64feca294d"
+      "sha256": "63f051d16db8a838070b919e5bf9aabbca016046ea0d478b009a0989f0d07257"
     },
     {
       "path": "Shared/DataFormats/DataFormats.js",
@@ -138,8 +143,8 @@
     },
     {
       "path": "index.html",
-      "size": 14716,
-      "sha256": "048e4fda9d6c58aa17a1ec208ed4b8f97baeb86a522fd0db15cd844dbc5afa50"
+      "size": 14961,
+      "sha256": "3305b1012252e4100ee2fc4d102018ddcc2d7f033828d20566106f68348cce12"
     }
   ]
 }

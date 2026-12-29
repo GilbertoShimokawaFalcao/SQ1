@@ -125,3 +125,5 @@ th{background:#252e46;color:#c5cced;font-weight:600;position:sticky;top:0}td{col
 @media(min-width:851px){.topbar{position:sticky;top:0;z-index:30}}
 
 .app-version{display:block;font-size:10px;opacity:.65;margin-top:3px}.file-link-status{overflow-wrap:anywhere}
+
+.table-title.renameable{cursor:text;border-bottom:1px dashed #8695bd}.key-badge{display:inline-block;margin-left:5px;padding:1px 4px;border:1px solid #536486;border-radius:4px;color:#c6baff;font-size:10px;white-space:nowrap}.column-relation{padding:1px 5px;margin-left:5px;background:transparent;border:1px solid transparent;font-size:13px}.column-relation:hover{border-color:#9d88ff}.key-summary{display:grid;gap:7px;max-height:160px;overflow:auto;padding:9px;border:1px solid var(--border);border-radius:7px}.schema-row{grid-template-columns:minmax(110px,1fr) auto auto auto}.dialog-fields select[multiple]{min-height:85px}.field-grid[hidden]{display:none!important}.dialog-fields .checkbox-label{white-space:normal}

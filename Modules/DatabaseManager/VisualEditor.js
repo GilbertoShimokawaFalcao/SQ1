@@ -78,6 +78,9 @@
       el('addRow').onclick=()=>this.record();
       el('addColumn').onclick=()=>this.addColumn();
       el('manageColumns').onclick=()=>this.structure();
+      el('manageKeys').onclick=()=>this.keysDialog();
+      el('visualTitle').addEventListener('dblclick',()=>{if(this.isTable)this.renameTable();});
+      el('visualTitle').addEventListener('keydown',e=>{if(e.key==='Enter'&&this.isTable){e.preventDefault();this.renameTable();}});
       el('loadMore').onclick=()=>this.loadPage();
       el('tableFilter').addEventListener('submit',e=>{
         e.preventDefault();
@@ -133,6 +136,10 @@
         }
       }
       el('visualTitle').textContent=table;
+      el('visualTitle').title=this.isTable?'Duplo clique ou Enter para renomear a tabela':'View';
+      el('visualTitle').classList.toggle('renameable',this.isTable);
+      el('manageKeys').disabled=!this.isTable;
+      this.relations=this.isTable?ns.SchemaRelations.metadata(engine,table):null;
       for(const id of ['addRow','addColumn'])el(id).disabled=!this.isTable;
       const grid=el('visualGrid');grid.replaceChildren();grid.scrollTop=0;
       const tbl=node('table'),head=tbl.createTHead().insertRow();
@@ -145,6 +152,8 @@
           title.title='Duplo clique para renomear '+name;title.tabIndex=0;
           title.addEventListener('dblclick',()=>this.renameColumn(name));
           title.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();this.renameColumn(name);}});
+          this.badges(th,name);
+          const relation=button('🔗',()=>this.keysDialog(name),'column-relation');relation.title='Configurar chaves e relações de '+name;relation.setAttribute('aria-label',relation.title);th.append(relation);
           const remove=button('×',()=>this.dropColumn(name),'column-delete');remove.title='Excluir coluna '+name;remove.setAttribute('aria-label','Excluir coluna '+name);th.append(remove);
         }
         head.append(th);
@@ -218,12 +227,71 @@
         info.append(node('small',col.type+(col.pk?' · PK':'')+(col.hidden?' · Gerada':'')+(col.notnull?' · NOT NULL':'')));
         line.append(info);
         if(this.isTable){
+          this.badges(info,col.name);
           line.append(button('Renomear',()=>this.renameColumn(col.name)));
+          line.append(button('Chaves',()=>this.keysDialog(col.name)));
           line.append(button('Excluir',()=>this.dropColumn(col.name)));
         }
         this.fields.append(line);
       }
-      this.fields.append(node('p','Mudança de tipo ou restrições complexas deve ser feita por migração SQL. O SQLite pode rejeitar exclusão de colunas usadas por restrições, índices ou expressões.','muted'));
+      this.fields.append(node('p','Use Chaves para adicionar PK, UNIQUE, AUTOINCREMENT e FK. Restrições complexas exigem migração SQL. O SQLite pode rejeitar exclusão de colunas usadas por restrições, índices ou expressões.','muted'));
+    }
+    badges(parent,name){
+      const m=this.relations;if(!m)return;
+      const add=(text,tip)=>{const badge=node('span',text,'key-badge');badge.title=tip;parent.append(badge);};
+      const k=m.keys.find(c=>c.name===name);
+      if(k)add('🔑 PK','Chave primária · posição '+k.pk);
+      for(const u of m.unique.filter(c=>c.includes(name)))add('U','UNIQUE ('+u.join(', ')+')');
+      if(m.alias===name){add('ROWID','INTEGER PRIMARY KEY: alias do ROWID interno');if(m.auto)add('AI','AUTOINCREMENT: IDs não reutilizados automaticamente');}
+      for(const f of m.foreign.filter(f=>f.from===name))add('🔗 FK','Referência a '+f.table+'.'+(f.to||'PK')+' · ON DELETE '+f.on_delete);
+    }
+    renameTable(){
+      const table=this.table;
+      this.open('Renomear tabela · '+table,async()=>{
+        const target=next.value.trim();
+        if(target===table)return;
+        await this.run('ALTER TABLE '+q(table)+' RENAME TO '+identifier(target)+';',target);
+      },'Renomear');
+      const next=field(this.fields,'Novo nome',{value:table,required:true});
+      this.fields.append(node('p','O SQLite atualiza as referências compatíveis de índices, views, triggers e chaves estrangeiras. O banco original será preservado se o comando falhar.','muted'));
+      const preview=node('pre',undefined,'sql-preview');this.fields.append(preview);
+      const update=()=>{preview.textContent=next.value.trim()?'ALTER TABLE '+q(table)+' RENAME TO '+identifier(next.value)+';':'Informe o novo nome.';};
+      next.addEventListener('input',update);update();
+    }
+    keysDialog(initial){
+      const table=this.table,engine=this.hooks.engine(),schema=ns.SchemaRelations;
+      const m=schema.metadata(engine,table),available=m.columns.filter(c=>!c.hidden).map(c=>c.name);
+      const types=['UNIQUE','Chave primária (PK)','INTEGER PRIMARY KEY AUTOINCREMENT','Chave estrangeira (FK)'];
+      const map=['unique','primary','auto','foreign'];
+      this.open('Chaves e relacionamentos · '+table,async()=>{
+        if(!confirmed.checked)throw Error('Confirme a alteração estrutural.');
+        const kind=map[types.indexOf(type.value)],columns=Array.from(local.selectedOptions,o=>o.value);
+        const opt={kind,columns};
+        if(kind==='foreign'){opt.parent=parent.value;opt.references=JSON.parse(ref.value||'[]');opt.onDelete=del.value;opt.onUpdate=upd.value;}
+        const sql=schema.migrate(engine,table,opt);
+        await this.run(sql,table);
+      },'Aplicar restrição');
+      const current=node('div',undefined,'key-summary');this.fields.append(current);
+      for(const name of available){const line=node('div');line.append(node('strong',name));this.badges(line,name);current.append(line);}
+      this.fields.append(node('p','ROWID é o identificador interno do SQLite. INTEGER PRIMARY KEY é seu alias; AUTOINCREMENT evita a reutilização automática de IDs.','muted'));
+      const type=field(this.fields,'Restrições',{type:'select',values:types});
+      type.value=initial?types[3]:types[0];
+      const l=node('label','Colunas locais (Ctrl/Cmd para selecionar várias, na ordem da tabela)');
+      const local=node('select');local.multiple=true;local.size=Math.min(6,Math.max(2,available.length));local.required=true;
+      for(const name of available){const o=node('option',name);o.value=name;o.selected=name===(initial||available[0]);local.append(o);}l.append(local);this.fields.append(l);
+      const foreign=node('div',undefined,'field-grid');this.fields.append(foreign);
+      const targets=engine.inspect().filter(o=>o.type==='table'&&o.name!==table).map(o=>o.name);
+      const parent=field(foreign,'Tabela de referência',{type:'select',values:targets});
+      const ref=field(foreign,'Chave de referência (ordem correspondente)',{type:'select',values:[]});
+      const actions=['NO ACTION','RESTRICT','CASCADE','SET NULL','SET DEFAULT'];
+      const del=field(foreign,'ON DELETE',{type:'select',values:actions});
+      const upd=field(foreign,'ON UPDATE',{type:'select',values:actions});
+      const updateRefs=()=>{ref.replaceChildren();if(!parent.value)return;for(const key of schema.targetKeys(engine,parent.value)){const o=node('option',key.join(' + '));o.value=JSON.stringify(key);ref.append(o);}};
+      const hint=node('p','','muted');this.fields.append(hint);
+      const update=()=>{const k=map[types.indexOf(type.value)];foreign.hidden=k!=='foreign';hint.textContent=k==='unique'?'Cria um índice UNIQUE. Duplicatas serão rejeitadas.':k==='foreign'?'A chave de destino precisa ser PK ou UNIQUE. CASCADE pode excluir ou alterar registros relacionados em operações futuras.': 'Uma nova PK precisa de valores únicos e não nulos. Uma PK INTEGER pode alterar os ROWIDs internos existentes.';};
+      type.addEventListener('change',update);parent.addEventListener('change',updateRefs);updateRefs();update();
+      const confirm=node('label',undefined,'checkbox-label'),confirmed=node('input');confirmed.type='checkbox';confirm.append(confirmed,document.createTextNode('Confirmo a alteração estrutural; tenho backup do banco.'));this.fields.append(confirm);
+      this.fields.append(node('p','A operação é validada em uma cópia do banco. Tabelas com dependências de entrada, views/triggers ou estruturas especiais exigem migração manual para PK/FK/AI.','muted'));
     }
     cellText(value){return value===null?'NULL':value instanceof Uint8Array?'BLOB ('+value.length+' bytes)':String(value);}
     inlineEdit(td,row,col){

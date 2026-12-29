@@ -67,7 +67,7 @@
   }
   function installHelp(){
     const detail=el('helpDetail'),tip=el('contextTooltip');
-    const selector='button,select,input,textarea,[role="separator"],.column-title,.editable-cell';
+    const selector='button,select,input,textarea,[role="separator"],.column-title,.table-title,.key-badge,.editable-cell';
     const annotate=target=>{if(help[target.id]||!target.getAttribute('title'))target.setAttribute('title',describe(target));};
     for(const target of document.querySelectorAll(selector))annotate(target);
     if(typeof MutationObserver==='function')new MutationObserver(records=>{

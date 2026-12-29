@@ -27,3 +27,5 @@ A extensão padrão protegida é `.sq1`.
 
 
 O protocolo de criptografia não é SQLCipher. SQLite de outros programas precisa ser aberto normalmente ou por conversão explícita. O arquivo protegido é compatível com implementações do contêiner SQCENC01, incluindo SQBridge. File System Access depende do navegador e permissões; não existe autosave garantido em fallback de download. O SQL.js precisa dos dados em memória para consultar. Não se promete apagar vestígios forenses, fazer sincronização entre processos, proteger memória desbloqueada ou recuperar senhas esquecidas.
+
+- `Modules/DatabaseManager/SchemaRelations.js`: introspecção de PK, índices UNIQUE, FK e alias ROWID; construção de migrações conservadoras, executadas em cópia atômica pelo DatabaseEngine.
