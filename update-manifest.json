@@ -3,8 +3,8 @@
   "product": "SQ1",
   "repository": "GilbertoShimokawaFalcao/SQ1",
   "channel": "main",
-  "version": "1.0.2",
-  "notes": "Renomeação de tabelas por duplo clique e editor visual de chaves e relacionamentos.",
+  "version": "1.0.4",
+  "notes": "Ordenação de colunas e testes adicionais de integridade.",
   "files": [
     {
       "path": "Modules/DataTransfer/DataTransfer.js",
@@ -33,23 +33,23 @@
     },
     {
       "path": "Modules/DatabaseManager/TableOperations.js",
-      "size": 6609,
-      "sha256": "cead0f40492bfa3d5fff2730a1ae70f014b2f03969a8c76068254bdb096ddc55"
+      "size": 6927,
+      "sha256": "337250c13744007e438aafe628e9eb0c1c2efb3ce48634bfc63e4c4a9f9833a8"
     },
     {
       "path": "Modules/DatabaseManager/VisualEditor.js",
-      "size": 29181,
-      "sha256": "843f2f043430fa1cf87438129f679bbf3f8c13f5d97915a81cac099932991c5e"
+      "size": 29928,
+      "sha256": "de27695398c52284c67b54004143171aab53013b8a0e493a995c200be14d211a"
     },
     {
       "path": "Modules/DatabaseManager/script.js",
-      "size": 44460,
-      "sha256": "3acb091ba321d7153652bb4588847bac525486b4b1ffd769f601860947ca4501"
+      "size": 44394,
+      "sha256": "ec96197a80b6f1629a56a5cb134bd97a13220f17cc7ea6e4c1ef629cd94e3500"
     },
     {
       "path": "Modules/DatabaseManager/style.css",
-      "size": 16495,
-      "sha256": "d24598bd35284f667643e00c0f24fde10ee998e32ac0a444505a0222a9dd2ef1"
+      "size": 16833,
+      "sha256": "07a674dc254171dbb849f0744699d51059644240a1cc59e4fd7a5cff95bcd6c7"
     },
     {
       "path": "Modules/Updater/AutoUpdater.js",
@@ -64,7 +64,7 @@
     {
       "path": "Modules/Updater/Version.js",
       "size": 77,
-      "sha256": "63f051d16db8a838070b919e5bf9aabbca016046ea0d478b009a0989f0d07257"
+      "sha256": "9c81ca97ed1a2f55866abccb3d65c214eb9ecea0bac51d47be5f85c2cb7b2009"
     },
     {
       "path": "Shared/DataFormats/DataFormats.js",
@@ -143,8 +143,8 @@
     },
     {
       "path": "index.html",
-      "size": 14961,
-      "sha256": "3305b1012252e4100ee2fc4d102018ddcc2d7f033828d20566106f68348cce12"
+      "size": 14930,
+      "sha256": "d98df2b58fc184af6064a38df187225506e5952610831f54296947ad1b785bc2"
     }
   ]
 }

@@ -17,6 +17,11 @@
     if(!op)throw Error('Condição de filtro inválida.');
     return id+' '+op+' '+literal(text===''?'':parse(column,String(text)));
   }
+  function buildSortOrder(columns,sort,defaultOrder){
+    if(!sort||!columns.some(c=>c.name===sort.name))return defaultOrder;
+    const direction=sort.direction==='DESC'?'DESC':'ASC';
+    return ' ORDER BY '+q(sort.name)+' '+direction+(defaultOrder?', '+defaultOrder.slice(' ORDER BY '.length):'');
+  }
   function buildPageQuery(table,filter,order,loaded,key,last){
     const cursor=key&&Number.isSafeInteger(last)&&loaded>0?q(key)+' > '+builder().literal(last):'';
     const conditions=[filter,cursor].filter(Boolean).map(x=>'('+x+')');
@@ -87,7 +92,7 @@
     if(dependencies.indexes.length&&!cascade)throw Error('Confirme a remoção dos índices dependentes.');
     return [...(cascade?dependencies.indexes.map(i=>'DROP INDEX '+q(i.name)+';'):[]),'ALTER TABLE '+q(table)+' DROP COLUMN '+q(col)+';'].join('\n');
   }
-  const api={buildFilter,buildPageQuery,autoKey,cloneStatement,inspectDependencies,dropColumnSQL};
+  const api={buildSortOrder,buildFilter,buildPageQuery,autoKey,cloneStatement,inspectDependencies,dropColumnSQL};
   ns.TableOperations=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(globalThis);

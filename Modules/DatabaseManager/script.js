@@ -13,7 +13,7 @@
   const changeCount=item=>item?.dirty?(item.pendingChanges||1):0;
   const pending=()=>[...sessions.values()].some(x=>x.dirty);
   const formatChanges=n=>n.toLocaleString('pt-BR')+(n===1?' alteração pendente':' alterações pendentes');
-  const AUTO_SAVE_INTERVAL=5000;
+  const AUTO_SAVE_INTERVAL=60000;
   let autoSaveTimer=null;
   function markChanged(item){
     item.pendingChanges=changeCount(item)+1;item.dirty=true;item.manual=false;
@@ -77,7 +77,7 @@
     el('lastSaved').hidden=!item?.lastSaved;
     el('saveWarning').hidden=!count&&!saving;
     el('saveWarning').dataset.state=state;
-    el('saveWarningText').textContent=saving?'Gravando e verificando o arquivo · '+formatChanges(total)+'. Aguarde.':item?.dirty&&item.saveError?formatChanges(changeCount(item))+' em '+item.name+' — '+item.saveError+(item.handle?' O SQ1 tentará novamente em até 5 s enquanto ativo.':' Escolha um destino.') :formatChanges(total)+' em '+count+' banco(s). '+(item?.handle?'Salvamento automático ativo.':'Vincule um arquivo em Salvar agora.');
+    el('saveWarningText').textContent=saving?'Gravando e verificando o arquivo · '+formatChanges(total)+'. Aguarde.':item?.dirty&&item.saveError?formatChanges(changeCount(item))+' em '+item.name+' — '+item.saveError+(item.handle?' O SQ1 tentará novamente no próximo ciclo de 60 s enquanto ativo.':' Escolha um destino.') :formatChanges(total)+' em '+count+' banco(s). '+(item?.handle?'Salvamento automático a cada 60 s.':'Vincule um arquivo em Salvar agora.');
     el('saveWarningBtn').hidden=!item?.dirty||saving;
     updateUnloadWarning();
   }
@@ -106,11 +106,9 @@
     }catch(error){item.saveError=error.message;return false;}
     finally{item.saving=false;durable=!current()?.dirty;renderCatalog();updateStorageLabel();}
   }
-  async function persist(bytes){
+  function persist(){
     const item=current();markChanged(item);item.snapshotStale=true;renderCatalog();updateStorageLabel();
-    try{await syncActive(bytes);}
-    catch(error){item.saveError=error.message;updateStorageLabel();return false;}
-    return flushLinked(item);
+    // The active engine remains authoritative until the next verified flush.
   }
   async function retryAutoSave(){
     if(busy||!engine)return;
@@ -247,7 +245,7 @@
     const start = performance.now();
     try {
       const result = engine.execute(sqlOverride ?? editor.value);
-      if (result.changed) await persist(result.bytes);
+      if (result.changed) persist();
       if(typeof selectTable==='string')activeTable=selectTable;
       showResults(result.results);
       refreshSchema();
@@ -286,7 +284,7 @@
   }
   function refreshActiveDatabase(){
     activeTable=engine.inspect().find(item=>item.type==='table')?.name||null;
-    visual.resetFilter();
+    visual.resetFilter();visual.sort=null;
     el('dialogFields').replaceChildren();el('dialogError').textContent='';
     refreshSchema();visual.refresh(activeTable);
     setSql(activeTable?'SELECT * FROM '+quoteIdentifier(activeTable)+' LIMIT 10;':quickQueries.schema);showResults([]);
@@ -308,7 +306,7 @@
       const item={id,name:nextName(name,encrypted),bytes:stored,encrypted,handle,expected:handle?stored.slice():null,dirty:!sourceIsFile,verified:!!handle};
       sessions.set(id,item);catalog.databases.push({id,name:item.name});
       activate(item,candidate,decoded.context);candidate=null;
-      message((encrypted?'Banco desbloqueado. ':'Banco aberto. ')+(handle?'Salvamento automático após alterações.':'Vincule um arquivo em Salvar arquivo para salvar automaticamente.')+warningSuffix(),item.dirty?'warn':'ok');
+      message((encrypted?'Banco desbloqueado. ':'Banco aberto. ')+(handle?'Salvamento automático a cada 60 s.':'Vincule um arquivo em Salvar arquivo para salvar automaticamente.')+warningSuffix(),item.dirty?'warn':'ok');
     }finally{if(candidate)candidate.db.close();if(decoded.context&&decoded.bytes)decoded.bytes.fill(0);}
   }
   async function switchDatabase(id){

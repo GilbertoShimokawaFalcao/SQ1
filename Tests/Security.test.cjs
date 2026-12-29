@@ -75,7 +75,7 @@ test('interface V05 não inclui o adaptador que persistia snapshots no navegador
  assert.ok(!script.includes('new BrowserStorage'));
  assert.ok(!script.includes('localStorage.setItem'));
  assert.ok(script.includes("window.addEventListener('beforeunload'"));
- assert.ok(script.includes('await persist(result.bytes)'));
+ assert.ok(script.includes('if (result.changed) persist()'));
 });
 test('migração localStorage: verifica snapshots exportados, recusa mudanças e não apaga dados alheios',async()=>{
  require('../Shared/Database/LegacyStorage.js');

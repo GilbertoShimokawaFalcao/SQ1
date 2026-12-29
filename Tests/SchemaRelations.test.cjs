@@ -47,3 +47,11 @@ test('falha em FK órfã e PK duplicada não altera bytes; dependências bloquea
  e.execute("CREATE TABLE R(Id INTEGER PRIMARY KEY,P INTEGER REFERENCES P(Id) ON DELETE CASCADE);");
  assert.throws(()=>schema.migrate(e,'P',{kind:'auto',columns:['Id']}),/entrada/);
 });
+test('FK ON UPDATE CASCADE e ON DELETE SET NULL persistem após reabertura',async()=>{
+ const e=await fixture();
+ e.execute('CREATE TABLE P(Id INTEGER PRIMARY KEY); INSERT INTO P VALUES(1); CREATE TABLE C(Id INTEGER PRIMARY KEY,Ref INTEGER); INSERT INTO C VALUES(1,1);');
+ e.execute(schema.migrate(e,'C',{kind:'foreign',columns:['Ref'],parent:'P',references:['Id'],onUpdate:'CASCADE',onDelete:'SET NULL'}));
+ const reopened=await DatabaseEngine.create(init,wasm,e.export());
+ reopened.execute('UPDATE P SET Id=2 WHERE Id=1');assert.deepEqual(reopened.read('SELECT Ref FROM C').values,[[2]]);
+ reopened.execute('DELETE FROM P');assert.deepEqual(reopened.read('SELECT Ref FROM C').values,[[null]]);
+});

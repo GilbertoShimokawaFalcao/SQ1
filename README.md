@@ -4,7 +4,7 @@
 
 Gerenciador visual de bancos SQLite que funciona diretamente no navegador, sem instalação, servidor ou conexão com a internet. Desenvolvido em HTML, CSS e JavaScript, utiliza o SQLite real por meio do SQL.js (WebAssembly).
 
-**Versão documentada:** 1.0.2 · Interface em português (Brasil).
+**Versão documentada:** 1.0.4 · Interface em português (Brasil).
 
 ## Sumário
 
@@ -145,7 +145,7 @@ Use cabeçalhos únicos na primeira linha dos formatos tabulares. Limites de imp
 
 ## Salvamento e backups
 
-Com um arquivo vinculado e permissão de escrita, alterações SQL, visuais e importações acionam uma tentativa de salvamento automático. Se falhar, o SQ1 tenta novamente a cada 5 segundos enquanto a sessão estiver ativa e disponível. A gravação é verificada por releitura e comparação dos bytes.
+Com um arquivo vinculado e permissão de escrita, alterações SQL, visuais e importações ficam pendentes em memória e são gravadas em lotes a cada 60 segundos enquanto a sessão estiver ativa e disponível. Salvar manualmente, trocar de banco ou encerrar a sessão pelo SQ1 força a gravação. Uma interrupção abrupta pode perder alterações pendentes; o navegador não garante gravação ao fechar a aba. A gravação é verificada por releitura e comparação dos bytes.
 
 O indicador mostra o estado da gravação, pendências e a hora da última gravação ou backup confirmado. O contador representa operações que modificaram o banco, não a quantidade de linhas afetadas. Consultas e erros SQL não aumentam o contador.
 
@@ -238,3 +238,6 @@ Preserve os avisos de direitos autorais e os textos de licença das dependência
 ---
 
 **SQ1 — Seu banco de dados, seus arquivos, seu ambiente.**
+
+### Ordenação da grade
+Use ↕ no cabeçalho para ordenar toda a consulta; clique novamente para inverter ↑/↓. A ordenação segue os tipos e collation do SQLite, mantém o filtro e não altera o arquivo.

@@ -49,7 +49,7 @@
       <button id="createTable" class="primary sidebar-create">+ Nova tabela</button>
       <button id="importData" class="subtle sidebar-create">Importar dados</button>
       <div id="tableList" class="tables" aria-live="polite"><p>Carregando…</p></div>
-      <div class="sidebar-bottom"><span class="dot connected"></span><span>SQLite local · sessão privada</span><div id="sqliteVersion"></div><small id="appVersion" class="app-version">v1.0.2</small></div>
+      <div class="sidebar-bottom"><span class="dot connected"></span><span>SQLite local · sessão privada</span><div id="sqliteVersion"></div><small id="appVersion" class="app-version">v1.0.4</small></div>
     </aside>
     <div id="sidebarResize" class="sidebar-resize" role="separator" aria-label="Redimensionar explorador" aria-orientation="vertical" tabindex="0" aria-valuemin="250" aria-valuemax="640" aria-valuenow="350"></div>
     <section class="main">
@@ -78,7 +78,7 @@
         <div id="message" class="message" role="status" aria-live="polite">Inicializando o banco de dados…</div>
         <div id="results" class="results" aria-live="polite"></div>
       </div>
-      <div class="footnote">O SQ1 não armazena bancos no IndexedDB ou localStorage. Vincule um arquivo para salvar automaticamente a cada alteração, com novas tentativas a cada 5 segundos enquanto a sessão estiver ativa. Bancos importados como cópia exigem exportação ou gravação manual. Não feche com alterações pendentes.</div>
+      <div class="footnote">O SQ1 não armazena bancos no IndexedDB ou localStorage. Vincule um arquivo para salvar automaticamente em lotes a cada 60 segundos enquanto a sessão estiver ativa. Bancos importados como cópia exigem exportação ou gravação manual. Não feche com alterações pendentes.</div>
     </section>
   </main>
   <dialog id="deleteDbDialog" class="visual-dialog database-dialog" aria-labelledby="deleteDbTitle">

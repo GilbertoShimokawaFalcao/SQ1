@@ -17,7 +17,7 @@ Interface independente de domínio, SQLite via SQL.js, sem servidor. Módulos:
 2. Marca a instância pendente antes de qualquer operação assíncrona e incrementa o contador de lotes efetivamente alterados. O estado pendente da instância é separado do total de bancos com pendência.
 3. Serializa o SQLite; se protegido, cifra com nonce novo, usando a chave ativa.
 4. Se há handle, valida arquivo anterior, grava e relê para verificar. Somente então zera o contador, atualiza a hora e remove a pendência. Se falhar, mantém bytes e contador intactos; sem handle, o usuário escolhe salvar/exportar. Uma exportação por download requer confirmação manual.
-   O mesmo método de gravação vinculada é usado no retry de 5 segundos, na troca de banco e no encerramento; não dispara seletor nem solicita permissões durante retry. O mutex da interface (busy) evita gravações simultâneas. O handle permanece em RAM e não há acesso ao caminho absoluto.
+   O mesmo método de gravação vinculada é usado no ciclo de 60 segundos, na troca de banco e no encerramento; não dispara seletor nem solicita permissões durante retry. O mutex da interface (busy) evita gravações simultâneas. O handle permanece em RAM e não há acesso ao caminho absoluto.
 5. Antes de trocar a instância, o orquestrador exige confirmação da gravação ou do backup manual; se falhar, a instância ativa permanece em memória. A remoção usa um sucessor sem criptografia ou um espaço vazio, nunca desbloqueando outra instância.
 6. Ao sair, o browser é avisado sobre pendências; não depende de escrita assíncrona no evento de fechamento. A mudança de visibilidade pode tentar um flush antecipado. Encerrar sessão não é permitido com pendências.
 

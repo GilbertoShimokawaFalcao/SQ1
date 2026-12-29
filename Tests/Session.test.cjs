@@ -41,11 +41,14 @@ async function harness({filePicker=true}={}){
  }};
 }
 test('fluxo da interface: abrir, autosave, proteger, salvar, bloquear e exigir senha ao selecionar',async()=>{
- const {elements,picks,click,setPassword}=await harness();
+ const {elements,picks,click,setPassword,events}=await harness();
  const plain=handle('Original.sqlite',seed);picks.open=plain;await click('importDb');
  assert.match(elements.storageStatus.textContent,/Salvo no arquivo/);
  elements.sql.value="INSERT INTO Exemplo(Nome,Descricao) VALUES('Auto','Teste');";await click('execute');
- assert.match(elements.message.textContent,/arquivo salvo automaticamente/);
+ assert.match(elements.message.textContent,/gravação pendente/);
+ assert.deepEqual(plain.bytes(),new Uint8Array(seed));
+ await events.get("autosave")();
+ assert.match(elements.message.textContent,/arquivo salvo automaticamente/i);
  const opened=await ns.DatabaseEngine.create(init,wasm,plain.bytes());
  assert.equal(opened.read('SELECT count(*) FROM Exemplo').values[0][0],16);opened.db.close();
  const protection=click('protectDb');await setPassword('frase secreta de teste');await protection;
@@ -56,6 +59,7 @@ test('fluxo da interface: abrir, autosave, proteger, salvar, bloquear e exigir s
  assert.match(picks.saveOptions.suggestedName,/\.sq1$/);assert.deepEqual(Array.from(picks.saveOptions.types[0].accept['application/octet-stream']),['.sq1']);
  assert.ok(globalThis.SQCrazy.CryptoVault.encrypted(encrypted.bytes()));
  elements.sql.value="INSERT INTO Exemplo(Nome,Descricao) VALUES('Auto 2','Teste');";await click('execute');
+ await events.get("autosave")();
  const decoded=await globalThis.SQCrazy.CryptoVault.open(encrypted.bytes(),'frase secreta de teste');
  const restored=await ns.DatabaseEngine.create(init,wasm,decoded.bytes);assert.equal(restored.read('SELECT count(*) FROM Exemplo').values[0][0],17);restored.db.close();
  const protectedId=elements.databaseSelect.value;await click('lockDb');assert.notEqual(elements.databaseSelect.value,protectedId);
@@ -125,12 +129,13 @@ test('não troca banco se destino for cancelado e preserva alterações',async()
 });
 
 test('falha de gravação impede troca e mantém indicador de erro e arquivo original',async()=>{
- const {elements,picks,decisions,click}=await harness();
+ const {elements,picks,decisions,click,events}=await harness();
  const originalId=elements.databaseSelect.value;
  const failing=handle('Falha.sqlite',seed);failing.createWritable=async()=>{throw Error('Disco indisponível');};
  picks.open=failing;await click('importDb');
  const activeId=elements.databaseSelect.value;
  elements.sql.value='CREATE TABLE Pendente (Id INTEGER);';await click('execute');
+ await events.get("autosave")();
  assert.match(elements.storageStatus.textContent,/ERRO AO SALVAR/);
  decisions.confirm.push(false);elements.databaseSelect.value=originalId;await elements.databaseSelect.fire('change');
  assert.equal(elements.databaseSelect.value,activeId);assert.equal(elements.saveWarning.hidden,false);
@@ -144,7 +149,9 @@ test('cancelar novo destino não perde vínculo anterior nem grava bytes no arqu
  assert.match(elements.storageStatus.textContent,/Salvo no arquivo/);
  assert.deepEqual(original.bytes(),new Uint8Array(seed));
  elements.sql.value='CREATE TABLE Destino (Id INTEGER);';await click('execute');
- assert.match(elements.message.textContent,/salvo automaticamente/);
+ assert.match(elements.message.textContent,/gravação pendente/);
+ await click("saveDb");
+ assert.match(elements.storageStatus.textContent,/Salvo no arquivo/);
 });
 
 test('visualização de senha é opcional e volta para máscara ao fechar',async()=>{
@@ -243,10 +250,10 @@ test('autosave tenta novamente sem clique, preserva todas as alterações e não
    elements.sql.value="INSERT INTO Exemplo(Nome,Descricao) VALUES('Robô','Teste');";await click('execute');
  }
  assert.equal(elements.pendingCount.textContent,'3 alterações pendentes');
- assert.equal(attempts,3);assert.deepEqual(target.bytes(),new Uint8Array(seed));
+ assert.equal(attempts,0);assert.deepEqual(target.bytes(),new Uint8Array(seed));
  await events.get('autosave')();
  assert.equal(elements.pendingCount.textContent,'3 alterações pendentes');
- assert.equal(attempts,4);
+ assert.equal(attempts,1);
  target.createWritable=writer;await events.get('autosave')();
  assert.equal(elements.pendingCount.textContent,'0 alterações pendentes');assert.equal(elements.saveWarning.hidden,true);
  assert.match(elements.message.textContent,/salvo automaticamente/);
@@ -330,4 +337,17 @@ test('instalação só é autorizada na sessão vazia e sem pendências',async()
  await click('endSession');assert.equal(updateSession.canInstall(),true);
  elements.sql.value='CREATE TABLE Teste(Id INTEGER)';await click('execute');
  assert.equal(updateSession.canInstall(),false);
+});
+
+test('gravação consolidada: troca de banco e encerramento forçam persistência sem esperar o ciclo',async()=>{
+ const {elements,picks,click}=await harness();
+ const initial=elements.databaseSelect.value,target=handle('Lote.sqlite',seed);
+ picks.open=target;await click('importDb');const id=elements.databaseSelect.value;
+ let writes=0;const writer=target.createWritable;target.createWritable=async()=>{writes++;return writer();};
+ elements.sql.value='CREATE TABLE Lote(Id INTEGER)';await click('execute');
+ assert.equal(writes,0);elements.databaseSelect.value=initial;await elements.databaseSelect.fire('change');assert.equal(writes,1);
+ elements.databaseSelect.value=id;await elements.databaseSelect.fire('change');
+ elements.sql.value='INSERT INTO Lote VALUES(5)';await click('execute');assert.equal(writes,1);
+ await click('endSession');assert.equal(writes,2);
+ const db=await ns.DatabaseEngine.create(init,wasm,target.bytes());assert.deepEqual(db.read('SELECT Id FROM Lote').values,[[5]]);db.db.close();
 });

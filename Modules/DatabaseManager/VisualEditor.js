@@ -108,7 +108,7 @@
     resetFilter(){this.filter=null;this.filterSQL='';}
     refresh(table){
       const engine=this.hooks.engine();
-      if(table!==this.table)this.resetFilter();
+      if(table!==this.table){this.resetFilter();this.sort=null;}
       this.table=table;this.rows=[];this.loaded=0;this.lastKey=null;this.filterError();
       const object=engine.inspect().find(x=>x.name===table);
       el('visualPanel').hidden=!object;
@@ -135,6 +135,8 @@
           try{engine.read('SELECT '+alias+' FROM '+q(table)+' LIMIT 1');this.order=' ORDER BY '+alias;break;}catch(_){}
         }
       }
+      if(this.sort&&!this.columns.some(c=>c.name===this.sort.name))this.sort=null;
+      this.order=ops.buildSortOrder(this.columns,this.sort,this.order);
       el('visualTitle').textContent=table;
       el('visualTitle').title=this.isTable?'Duplo clique ou Enter para renomear a tabela':'View';
       el('visualTitle').classList.toggle('renameable',this.isTable);
@@ -156,7 +158,15 @@
           const relation=button('🔗',()=>this.keysDialog(name),'column-relation');relation.title='Configurar chaves e relações de '+name;relation.setAttribute('aria-label',relation.title);th.append(relation);
           const remove=button('×',()=>this.dropColumn(name),'column-delete');remove.title='Excluir coluna '+name;remove.setAttribute('aria-label','Excluir coluna '+name);th.append(remove);
         }
-        head.append(th);
+        const active=this.sort?.name===name;
+        const sort=button(active?(this.sort.direction==='ASC'?'↑':'↓'):'↕',()=>{
+          this.sort={name,direction:active&&this.sort.direction==='ASC'?'DESC':'ASC'};
+          this.refresh(this.table);
+        },'column-sort');
+        sort.title='Ordenar '+name+' '+(active&&this.sort.direction==='ASC'?'decrescente':'crescente');
+        sort.setAttribute('aria-label',sort.title);
+        th.setAttribute('aria-sort',active?(this.sort.direction==='ASC'?'ascending':'descending'):'none');
+        th.append(sort);head.append(th);
       }
       this.tbody=tbl.createTBody();grid.append(tbl);
       if(!this.count)grid.append(node('div',this.filter?'Nenhum registro corresponde ao filtro.':'Nenhum registro. Insira um registro ou execute SQL.','empty-result'));
@@ -166,7 +176,7 @@
       if(!this.table||this.loading||this.loaded>=this.count){this.updatePaging();return;}
       this.loading=true;
       try{
-        const result=this.hooks.engine().read(ops.buildPageQuery(this.table,this.filterSQL,this.order,this.loaded,this.autoKey,this.lastKey));
+        const result=this.hooks.engine().read(ops.buildPageQuery(this.table,this.filterSQL,this.order,this.loaded,this.sort?null:this.autoKey,this.lastKey));
         for(const data of result.values){
           const row=Object.fromEntries(result.columns.map((c,i)=>[c,data[i]]));this.rows.push(row);
           const tr=this.tbody.insertRow(), table=this.table;
