@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>SQ1 — SQLite</title>
+  <link rel="icon" type="image/png" href="Shared/Styles/SQ1.png">
+  <link rel="stylesheet" href="Shared/Styles/theme.css">
+  <link rel="stylesheet" href="Modules/DatabaseManager/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brandmark" aria-hidden="true">SQ1</span><div><strong>SQ1</strong></div></div>
+    <div class="db-info"><span id="connectionDot" class="dot"></span><div><strong id="dbName">NovoBanco.sqlite</strong><span id="storageStatus">Inicializando SQLite…</span></div></div>
+    <div class="toolbar">
+      <button id="newDb" class="subtle">Novo banco</button>
+      <button id="importDb" class="subtle">Abrir arquivo</button>
+      <button id="importReadOnly" class="subtle" title="Importar sem vínculo de gravação">Importar cópia</button>
+      <button id="saveDb" class="primary">Salvar arquivo</button>
+      <button id="saveAsDb" class="subtle">Novo destino</button>
+      <button id="exportDb" class="subtle">Exportar cópia</button>
+      <input id="importFile" type="file" accept=".db,.sqlite,.sqlite3,.sq1,.sqc,application/x-sqlite3" hidden>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-header"><div><span class="eyebrow">BANCO DE DADOS</span><h2>Explorador</h2></div><button id="refreshSchema" title="Atualizar tabelas" aria-label="Atualizar tabelas" class="icon-btn">↻</button></div>
+      <label for="databaseSelect" class="schema-label">Bancos desta sessão</label><select id="databaseSelect" class="database-select" aria-label="Selecionar banco"></select>
+      <div class="catalog-actions" aria-label="Gerenciar banco selecionado">
+        <button id="renameDb" title="Renomear banco local">Renomear</button>
+        <button id="cloneDb" title="Clonar banco completo">Clonar</button>
+        <button id="deleteDb" class="danger" title="Remover banco da sessão">Excluir</button>
+      </div>
+      <section class="security-card" aria-label="Segurança do banco">
+        <div class="security-heading"><strong>Segurança</strong><span id="securityStatus">Sem criptografia</span></div>
+        <button id="protectDb">Proteger por senha</button>
+        <button id="lockDb" hidden>Bloquear banco</button>
+        <div id="pendingCount" class="muted">0 alterações pendentes</div>
+        <div id="pendingDatabases" class="muted"></div>
+        <div id="linkedFile" class="muted file-link-status"></div>
+        <div id="lastSaved" class="muted" hidden></div>
+        <button id="confirmBackup" hidden>Confirmar backup salvo</button>
+        <button id="endSession">Encerrar sessão</button>
+        <button id="legacyDb" class="subtle">Migrar / limpar legado</button>
+      </section>
+      <div id="tableCount" class="schema-label">Tabelas</div>
+      <button id="createTable" class="primary sidebar-create">+ Nova tabela</button>
+      <button id="importData" class="subtle sidebar-create">Importar dados</button>
+      <div id="tableList" class="tables" aria-live="polite"><p>Carregando…</p></div>
+      <div class="sidebar-bottom"><span class="dot connected"></span><span>SQLite local · sessão privada</span><div id="sqliteVersion"></div><small class="app-version">v1.0</small></div>
+    </aside>
+    <div id="sidebarResize" class="sidebar-resize" role="separator" aria-label="Redimensionar explorador" aria-orientation="vertical" tabindex="0" aria-valuemin="250" aria-valuemax="640" aria-valuenow="350"></div>
+    <section class="main">
+      <div id="saveWarning" class="save-warning" role="status" hidden><strong id="saveWarningText"></strong><button id="saveWarningBtn" type="button" class="primary">Salvar agora</button></div>
+      <div class="context-help" aria-label="Ajuda contextual"><strong>ⓘ Ajuda rápida</strong><span id="helpDetail">Passe o mouse sobre um controle ou selecione-o pelo teclado para saber o que faz.</span></div>
+      <div class="page-heading"><div><h1>Console SQL</h1><p>Escreva consultas, crie tabelas e manipule seu banco SQLite.</p></div><span class="kbd desktop">Ctrl + Enter</span></div>
+      <section id="visualPanel" class="panel visual-panel" hidden>
+        <div class="panel-heading visual-top"><div><span class="panel-title" id="visualTitle">Dados da tabela</span><span class="filetag" id="visualCount"></span></div><div class="visual-actions"><button id="addRow" class="primary">+ Novo registro</button><button id="addColumn">+ Coluna</button><button id="manageColumns">Estrutura</button><button id="exportTable">Exportar dados</button></div></div>
+        <form id="tableFilter" class="table-filter">
+          <label><span>Coluna</span><select id="filterColumn" aria-label="Coluna do filtro"></select></label>
+          <label><span>Condição</span><select id="filterOperator" aria-label="Condição do filtro"><option value="contains">Contém</option><option value="equals">Igual a</option><option value="starts">Começa com</option><option value="gt">Maior que</option><option value="lt">Menor que</option><option value="null">É NULL</option><option value="notnull">Não é NULL</option></select></label>
+          <label class="filter-value"><span>Valor</span><input id="filterValue" autocomplete="off" placeholder="Digite o valor" aria-label="Valor do filtro"></label>
+          <button class="primary" type="submit">Filtrar</button><button id="clearFilter" type="button" class="subtle">Limpar</button>
+        </form><div id="filterError" class="filter-error" role="alert" hidden></div>
+        <div class="grid-hint">Duplo clique na célula para editar; no nome de uma coluna para renomear.</div>
+        <div id="visualGrid" class="visual-grid" tabindex="0" aria-label="Registros da tabela"></div><div class="paging-bar"><span id="pagingStatus"></span><button id="loadMore" class="text-button">Carregar mais 10</button></div>
+      </section>
+      <div class="panel editor-panel">
+        <div class="panel-heading"><div><span class="panel-title">Editor de consultas</span><span class="filetag">query.sql</span></div><button id="clearSql" class="text-button">Limpar</button></div>
+        <label for="sql" class="sr-only">Comando SQL</label>
+        <div class="editor-wrap"><div id="lineNumbers" class="line-numbers" aria-hidden="true">1</div><textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="SELECT * FROM Exemplo LIMIT 10;" aria-label="Comando SQL">SELECT * FROM Exemplo LIMIT 10;</textarea></div>
+        <div class="editor-footer"><div class="quick-actions"><button data-query="schema">Listar tabelas</button><button data-query="example">Exemplo de INSERT</button></div><button id="execute" class="primary execute"><span aria-hidden="true">▶</span> Executar SQL</button></div>
+      </div>
+      <div class="panel results-panel">
+        <div class="panel-heading"><div><span class="panel-title">Resultado</span><span id="resultCount" class="filetag">—</span></div><div class="result-actions"><button id="copyResult" class="text-button" disabled>Copiar resultado</button><button id="exportResult" class="text-button" disabled>Exportar resultado</button></div></div>
+        <div id="message" class="message" role="status" aria-live="polite">Inicializando o banco de dados…</div>
+        <div id="results" class="results" aria-live="polite"></div>
+      </div>
+      <div class="footnote">O SQ1 não armazena bancos no IndexedDB ou localStorage. Vincule um arquivo para salvar automaticamente a cada alteração, com novas tentativas a cada 5 segundos enquanto a sessão estiver ativa. Bancos importados como cópia exigem exportação ou gravação manual. Não feche com alterações pendentes.</div>
+    </section>
+  </main>
+  <dialog id="deleteDbDialog" class="visual-dialog database-dialog" aria-labelledby="deleteDbTitle">
+    <form id="deleteDbForm">
+      <div class="dialog-head"><h2 id="deleteDbTitle">Remover banco da sessão</h2><button type="button" id="closeDeleteDb" class="text-button" aria-label="Fechar">✕</button></div>
+      <div class="dialog-fields">
+        <div class="delete-db-summary"><strong id="deleteDbName"></strong><span id="deleteDbDetails"></span></div>
+        <p class="dep-danger">A instância aberta será removida da memória. Alterações que ainda não foram salvas podem ser perdidas.</p>
+        <p class="muted">Os outros bancos da sessão e os arquivos no computador permanecerão intactos.</p>
+        <p id="deleteDbLast" class="muted" hidden>Se não houver outro banco sem proteção, será criado um espaço vazio. Os bancos protegidos permanecerão bloqueados.</p>
+        <button type="button" id="backupBeforeDelete">Exportar backup do banco</button>
+        <p id="deleteBackupStatus" class="muted" hidden>Exportação iniciada. Confirme que o arquivo foi baixado antes de excluir.</p>
+        <label class="checkbox-label"><input type="checkbox" id="confirmDeleteDb" required> Entendo e desejo remover este banco da sessão.</label>
+      </div>
+      <div class="dialog-foot"><button type="button" id="cancelDeleteDb">Cancelar</button><button id="commitDeleteDb" type="submit" class="danger danger-solid" disabled>Remover banco</button></div>
+    </form>
+  </dialog>
+  <dialog id="passwordDialog" class="visual-dialog database-dialog" aria-labelledby="passwordTitle">
+    <form id="passwordForm">
+      <div class="dialog-head"><h2 id="passwordTitle">Senha do banco</h2></div>
+      <div class="dialog-fields">
+        <p id="passwordHint" class="muted"></p>
+        <label>Senha<input id="passwordInput" type="password" autocomplete="off" required></label>
+        <label id="passwordConfirmLabel" hidden>Confirme a senha<input id="passwordConfirm" type="password" autocomplete="off"></label>
+        <label class="checkbox-label"><input id="showPassword" type="checkbox"> Mostrar senha <span aria-hidden="true">👁</span></label>
+        <div id="passwordError" class="dep-danger" role="alert"></div>
+      </div>
+      <div class="dialog-foot"><button id="passwordCancel" type="button">Cancelar</button><button type="submit" class="primary">Continuar</button></div>
+    </form>
+  </dialog>
+  <dialog id="legacyDialog" class="visual-dialog" aria-labelledby="legacyTitle">
+    <div class="dialog-head"><h2 id="legacyTitle">Bancos das versões anteriores</h2><button id="closeLegacy" class="text-button" aria-label="Fechar">✕</button></div>
+    <div class="dialog-fields">
+      <p class="muted">O SQ1 não persiste bancos no navegador. Exporte cada banco antigo, confirme os arquivos no disco e só então remova os dados antigos. Feche as outras abas de versões antigas antes da migração.</p>
+      <div id="legacyList"></div>
+      <p class="dep-warning">Backups legados são SQLite sem criptografia. Você poderá abri-los e protegê-los no SQ1.</p>
+      <label class="checkbox-label"><input id="legacyConfirmed" type="checkbox"> Confirmei todos os backups no disco, inclusive os bancos que não aparecem aqui, e desejo remover os dados legados do SQ1.</label>
+    </div>
+    <div class="dialog-foot"><button id="purgeLegacy" class="danger-solid" disabled>Limpar armazenamento legado</button></div>
+  </dialog>
+  <dialog id="actionDialog" class="visual-dialog database-dialog" aria-labelledby="actionTitle" aria-describedby="actionText">
+    <form id="actionForm">
+      <div class="dialog-head"><h2 id="actionTitle">Confirmação</h2></div>
+      <div class="dialog-fields"><p id="actionText"></p><label id="actionInputLabel" hidden>Nome<input id="actionInput" autocomplete="off"></label></div>
+      <div class="dialog-foot"><button id="actionCancel" type="button">Cancelar</button><button id="actionAlt" type="button" hidden>Sem criptografia</button><button id="actionOk" type="submit" class="primary">Confirmar</button></div>
+    </form>
+  </dialog>
+  <div id="contextTooltip" role="tooltip" hidden></div>
+  <dialog id="visualDialog" class="visual-dialog">
+    <form id="visualForm">
+      <div class="dialog-head"><h2 id="dialogTitle"></h2><button type="button" id="closeDialog" class="text-button" aria-label="Fechar">✕</button></div>
+      <div id="dialogFields" class="dialog-fields"></div>
+      <div id="dialogError" class="dialog-error" role="alert"></div>
+      <div class="dialog-foot"><button type="button" id="cancelDialog">Cancelar</button><button type="submit" class="primary" id="dialogSubmit">Salvar</button></div>
+    </form>
+  </dialog>
+  <script src="Shared/Database/vendor/sql-wasm.js"></script>
+  <script src="Shared/Database/vendor/WasmBinary.js"></script>
+  <script src="Shared/Database/InitialDatabase.js"></script>
+  <script src="Shared/Database/DatabaseEngine.js"></script>
+  <script src="Shared/Database/CryptoVault.js"></script>
+  <script src="Shared/Database/FilePersistence.js"></script>
+  <script src="Shared/Database/LegacyStorage.js"></script>
+  <script src="Shared/DataFormats/vendor/exceljs.min.js"></script>
+  <script src="Shared/DataFormats/DataFormats.js"></script>
+  <script src="Modules/DatabaseManager/TableOperations.js"></script>
+  <script src="Modules/DatabaseManager/VisualEditor.js"></script>
+  <script src="Modules/DataTransfer/DataTransfer.js"></script>
+  <script src="Modules/DatabaseManager/SidebarResize.js"></script>
+  <script src="Modules/DatabaseManager/CatalogManager.js"></script>
+  <script src="Modules/DatabaseManager/Interaction.js"></script>
+  <script src="Modules/DatabaseManager/script.js"></script>
+</body>
+</html>
