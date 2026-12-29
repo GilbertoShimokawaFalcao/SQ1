@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "product": "SQ1",
+  "repository": "GilbertoShimokawaFalcao/SQ1",
+  "channel": "main",
+  "version": "1.0.1",
+  "notes": "Verificador de atualizações do SQ1. Consulta silenciosa da main e instalação sob autorização.",
+  "files": [
+    {
+      "path": "Modules/DataTransfer/DataTransfer.js",
+      "size": 7378,
+      "sha256": "42549887576fec0b187676c4d6cfeae76db0964dcf8f9c2a9dc8172b7bc2f84a"
+    },
+    {
+      "path": "Modules/DatabaseManager/CatalogManager.js",
+      "size": 3402,
+      "sha256": "77993c1dc57ed1fa29455c70660e84ece29c7c7e10073c523f1a99b7c6e9ad46"
+    },
+    {
+      "path": "Modules/DatabaseManager/Interaction.js",
+      "size": 9423,
+      "sha256": "185a9fcb82200876b4a8b2ae080e3ce61b2d8274fc55336a56cfc5ebd32b7fc8"
+    },
+    {
+      "path": "Modules/DatabaseManager/SidebarResize.js",
+      "size": 1488,
+      "sha256": "573831b244e3e5183887783a2903a8e13527a0d3d8d24ac9583bce729cf1953f"
+    },
+    {
+      "path": "Modules/DatabaseManager/TableOperations.js",
+      "size": 6609,
+      "sha256": "cead0f40492bfa3d5fff2730a1ae70f014b2f03969a8c76068254bdb096ddc55"
+    },
+    {
+      "path": "Modules/DatabaseManager/VisualEditor.js",
+      "size": 22902,
+      "sha256": "c9660b71fcdfdbf6581d1338e661baee7ce1b993623f197acccc7bd700a1002e"
+    },
+    {
+      "path": "Modules/DatabaseManager/script.js",
+      "size": 44460,
+      "sha256": "3acb091ba321d7153652bb4588847bac525486b4b1ffd769f601860947ca4501"
+    },
+    {
+      "path": "Modules/DatabaseManager/style.css",
+      "size": 15775,
+      "sha256": "cd25f4a69097b713ca511476ca4dd731dee209a9e6e39e1dbe24710ecbdea5f7"
+    },
+    {
+      "path": "Modules/Updater/AutoUpdater.js",
+      "size": 4342,
+      "sha256": "1d6c60c9ec595a41d1ea795a860677b83f4566570429e169c0fbd7629071a1b8"
+    },
+    {
+      "path": "Modules/Updater/UpdateCore.js",
+      "size": 9474,
+      "sha256": "59237409df16811c3f288ce23571a3f5350ba84be0b0cecf320e8ce04bd62c4a"
+    },
+    {
+      "path": "Modules/Updater/Version.js",
+      "size": 77,
+      "sha256": "a7c2935a324dc2d3c315cc777173c2b6aaa51a321b4a34e9d8288c64feca294d"
+    },
+    {
+      "path": "Shared/DataFormats/DataFormats.js",
+      "size": 7820,
+      "sha256": "2ac0db920e1cbb1348a2478147c4bf455bd6bb7de6993f6f40dfa4747de54462"
+    },
+    {
+      "path": "Shared/DataFormats/vendor/LICENSE-ExcelJS.txt",
+      "size": 1084,
+      "sha256": "2ed526b7e7c7681dc2347995b5036ddf73dc27d0539cdea59b6d4a72b63a57a0"
+    },
+    {
+      "path": "Shared/DataFormats/vendor/exceljs.min.js",
+      "size": 947702,
+      "sha256": "7e49da68588e250dbb8bba190d2caa8ab3787cc0284bda1d8b2f805c4df742c9"
+    },
+    {
+      "path": "Shared/Database/BrowserStorage.js",
+      "size": 4832,
+      "sha256": "f28182f656a70cde4224b2968986efed2e35632dfb4169b00089fd1d150cf095"
+    },
+    {
+      "path": "Shared/Database/CryptoVault.js",
+      "size": 2393,
+      "sha256": "9415f7d0b40d15de776391bd6c49823ca59a35a3dc60db6d8b80bd1dbe85b17f"
+    },
+    {
+      "path": "Shared/Database/DatabaseEngine.js",
+      "size": 3882,
+      "sha256": "e3e7ff7811cea415a8937be3d4a4f27fabbef176839afcdf2a9ae6b36be93fd4"
+    },
+    {
+      "path": "Shared/Database/FilePersistence.js",
+      "size": 1420,
+      "sha256": "592a1da1e721659db689a461c032e1d4aaadfdc46b8e04110c69c90b598df29d"
+    },
+    {
+      "path": "Shared/Database/InitialDatabase.js",
+      "size": 10964,
+      "sha256": "fe2626a5771770429f1447dea1e69acc42a3f91a9233a11e767fce01ddf12040"
+    },
+    {
+      "path": "Shared/Database/LegacyStorage.js",
+      "size": 4138,
+      "sha256": "33633ffca82a7c26ffa91ec29b4e363c3bd41436587cf4e7246e45fcc31dc569"
+    },
+    {
+      "path": "Shared/Database/vendor/LICENSE.txt",
+      "size": 2199,
+      "sha256": "60a3f6e4d7b29b4321359e683b36cf198d24f58e24582070f56e6fa89d5ee2be"
+    },
+    {
+      "path": "Shared/Database/vendor/WasmBinary.js",
+      "size": 879675,
+      "sha256": "4b70c96ddffd41c78f25860d68cce6f45096908b95314efe8517b2e30c1248eb"
+    },
+    {
+      "path": "Shared/Database/vendor/sql-wasm.js",
+      "size": 46406,
+      "sha256": "77d6435bac506af0e3c59636dce9d22b1b14156348bc327f41a1577f3212360f"
+    },
+    {
+      "path": "Shared/Database/vendor/sql-wasm.wasm",
+      "size": 659730,
+      "sha256": "438c88f666dc054ce4e9395f80fe9db4218b1a3c379960454880f048a7898aed"
+    },
+    {
+      "path": "Shared/Styles/SQ1.png",
+      "size": 4302,
+      "sha256": "085c5fce1cc5c164ffcd1dcfb5d7b247ccdb2a93d9472bb72a1ee50ddfbe7b1a"
+    },
+    {
+      "path": "Shared/Styles/theme.css",
+      "size": 1626,
+      "sha256": "afb1f0ac41e3b98034dc27be5c9ef38336c37ea70ac8b3e73f5df33fe8677219"
+    },
+    {
+      "path": "index.html",
+      "size": 14716,
+      "sha256": "048e4fda9d6c58aa17a1ec208ed4b8f97baeb86a522fd0db15cd844dbc5afa50"
+    }
+  ]
+}

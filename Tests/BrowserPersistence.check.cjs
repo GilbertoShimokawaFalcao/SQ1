@@ -43,7 +43,7 @@ const init=require('../Shared/Database/vendor/sql-wasm.js');
    assert.equal(await page.locator('#pendingCount').textContent(),'0 alterações pendentes');
    assert.match(await page.locator('#storageStatus').textContent(),/Salvo no arquivo/);
    assert.equal(await page.title(),'SQ1 — SQLite');
-   assert.equal(await page.locator('.app-version').textContent(),'v1.0');
+   assert.equal(await page.locator('.app-version').textContent(),'v'+require('../update-manifest.json').version);
    const data=Uint8Array.from(await page.evaluate(()=>Array.from(window.testDisk.bytes)));
    const db=await DatabaseEngine.create(init,fs.readFileSync(path.join(__dirname,'../Shared/Database/vendor/sql-wasm.wasm')),data);
    assert.deepEqual(db.read('SELECT Valor FROM Controle ORDER BY Id').values,[[12.25],[13.50],[14.75],[15.00]]);db.db.close();

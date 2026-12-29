@@ -34,7 +34,7 @@ async function harness({filePicker=true}={}){
  const ctx={SQCrazy:mockNs,initSqlJs:init,SQCrazyWasmBinary:wasm.toString('base64'),document,window,crypto:globalThis.crypto,console,Uint8Array,TextEncoder,TextDecoder,Blob,URL,setTimeout,setInterval:fn=>{events.set("autosave",fn);return 1;},clearInterval:()=>events.delete("autosave"),performance,confirm:()=>true,prompt:()=>null,location:{reload(){}}};
  vm.createContext(ctx);vm.runInContext(script,ctx);
  await wait(()=>elements.message.textContent.includes('Sessão privada iniciada'));
- return {elements,picks,decisions,events,click:id=>elements[id].fire('click'),setPassword:async value=>{
+ return {elements,picks,decisions,events,updateSession:mockNs.UpdateSession,click:id=>elements[id].fire('click'),setPassword:async value=>{
    await wait(()=>elements.passwordDialog.open);
    elements.passwordInput.value=value;elements.passwordConfirm.value=value;
    await elements.passwordForm.fire('submit');
@@ -319,4 +319,15 @@ test('arquivo .sqc legado abre com a mesma senha e Novo destino cria .sq1 sem al
  assert.deepEqual(legacy.bytes(),original);
  const decoded=await globalThis.SQCrazy.CryptoVault.open(target.bytes(),password);
  assert.deepEqual(decoded.bytes, new Uint8Array(seed));
+});
+
+
+test('instalação só é autorizada na sessão vazia e sem pendências',async()=>{
+ const {elements,picks,click,updateSession}=await harness();
+ assert.equal(updateSession.canInstall(),true);
+ picks.open=handle('Banco.sqlite',seed);await click('importDb');
+ assert.equal(updateSession.canInstall(),false);
+ await click('endSession');assert.equal(updateSession.canInstall(),true);
+ elements.sql.value='CREATE TABLE Teste(Id INTEGER)';await click('execute');
+ assert.equal(updateSession.canInstall(),false);
 });

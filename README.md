@@ -4,7 +4,7 @@
 
 Gerenciador visual de bancos SQLite que funciona diretamente no navegador, sem instalação, servidor ou conexão com a internet. Desenvolvido em HTML, CSS e JavaScript, utiliza o SQLite real por meio do SQL.js (WebAssembly).
 
-**Versão documentada:** 1.0 · Interface em português (Brasil).
+**Versão documentada:** 1.0.1 · Interface em português (Brasil).
 
 ## Sumário
 
@@ -15,6 +15,7 @@ Gerenciador visual de bancos SQLite que funciona diretamente no navegador, sem i
 - [Console SQL](#console-sql)
 - [Importação e exportação](#importação-e-exportação)
 - [Salvamento e backups](#salvamento-e-backups)
+- [Atualizações](#atualizações)
 - [Segurança e criptografia](#segurança-e-criptografia)
 - [Integração com SQBridge](#integração-com-sqbridge)
 - [Solução de problemas](#solução-de-problemas)
@@ -136,7 +137,17 @@ O indicador mostra o estado da gravação, pendências e a hora da última grava
 - Não edite o mesmo arquivo simultaneamente em outros programas ou abas. O SQ1 detecta mudanças externas antes de sobrescrever, mas não oferece coordenação transacional entre programas.
 - Aguarde a ausência de pendências antes de fechar. Fechamento forçado, falha do navegador ou queda de energia podem perder mudanças não gravadas.
 
-Mantenha backups independentes em outro local. Não há backup periódico automático nem atualização automática de versão na v1.0.
+Mantenha backups independentes em outro local. Não há backup periódico automático.
+
+## Atualizações
+
+O SQ1 consulta silenciosamente a versão publicada na branch `main` do [repositório oficial](https://github.com/GilbertoShimokawaFalcao/SQ1) ao iniciar. A consulta não envia os seus bancos, arquivos, senhas ou chaves; o GitHub recebe a requisição normal de rede. Sem internet, o SQ1 continua funcionando. Use **Atualizações** para verificar manualmente.
+
+Quando há versão superior, o modal mostra as notas. **Mais tarde** fecha o aviso. **Baixar ZIP** abre o download do snapshot do commit. **Atualizar agora** instala somente arquivos de aplicação alterados, se o navegador permitir acesso autorizado à pasta: salve os bancos, encerre a sessão, selecione a pasta do SQ1 e aguarde o recarregamento. Faça backup da pasta antes de testar. O instalador compara SHA-256 e protege arquivos locais modificados; não altera arquivos de banco e não apaga arquivos. Se não conseguir escrever, use o ZIP em outra pasta.
+
+O SHA-256 é uma verificação de integridade, não uma assinatura digital independente. O canal confia na segurança do repositório oficial e no HTTPS. Uma interrupção forçada durante gravação de vários arquivos pode deixar a instalação parcial: preserve o ZIP anterior e feche as demais abas do SQ1 antes de atualizar.
+
+Para publicar e testar novas versões pela `develop` e `main`, consulte [Atualizações e releases](Docs/ATUALIZACOES.md).
 
 ## Segurança e criptografia
 
@@ -192,7 +203,7 @@ Para desenvolvimento, com Node.js instalado:
 node --test Tests/*.test.cjs
 ```
 
-**Resultado verificado na v1.0: 48 testes aprovados, 0 falhas.** Os testes cobrem SQL, importação, catálogo, criptografia e persistência, incluindo cenários de DOM e arquivos simulados. O teste opcional `Tests/BrowserPersistence.check.cjs` requer Playwright e Chromium. A validação do seletor nativo, permissões e fechamento em navegador real permanece pendente.
+**Resultado verificado: 61 testes aprovados, 0 falhas.** Os testes cobrem SQL, importação, catálogo, criptografia e persistência, incluindo cenários de DOM e arquivos simulados. O teste opcional `Tests/BrowserPersistence.check.cjs` requer Playwright e Chromium. A validação do seletor nativo, permissões e fechamento em navegador real permanece pendente.
 
 Consulte [a arquitetura](Docs/ARCHITECTURE.md) e [os testes da v1.0](Docs/TESTES_V10.md) para detalhes técnicos.
 

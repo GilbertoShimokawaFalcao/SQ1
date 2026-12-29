@@ -3,6 +3,7 @@
   'use strict';
   const ns=root.SQCrazy=root.SQCrazy||{},el=id=>document.getElementById(id);
   const help={
+    checkUpdates:'Consulta a versão pública na main do GitHub; só instala com sua autorização.',
     newDb:'Cria um banco vazio; permite escolher criptografia. Salve-o em um arquivo antes de trocar de banco.',
     importDb:'Abre um arquivo SQLite, .sq1 ou .sqc legado e tenta obter permissão para gravar automaticamente nele.',
     importReadOnly:'Importa uma cópia sem vincular o arquivo original. Alterações precisam ser salvas em outro arquivo.',

@@ -469,10 +469,10 @@
   editor.addEventListener('input', updateLineNumbers);
   editor.addEventListener('scroll', () => el('lineNumbers').scrollTop = editor.scrollTop);
   document.addEventListener('keydown', event => {
-    if (!el('visualDialog').open && !deleteDialog.open && !el('passwordDialog').open && !el('legacyDialog').open && !el('actionDialog').open && (event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); execute(); }
+    if (!el('updateDialog').open && !el('visualDialog').open && !deleteDialog.open && !el('passwordDialog').open && !el('legacyDialog').open && !el('actionDialog').open && (event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); execute(); }
   });
   document.addEventListener('keydown',event=>{
-    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='s'&&!el('actionDialog').open&&!el('passwordDialog').open&&!el('visualDialog').open&&!deleteDialog.open&&!el('legacyDialog').open){event.preventDefault();if(!busy)el('saveDb').click();}
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='s'&&!el('updateDialog').open&&!el('actionDialog').open&&!el('passwordDialog').open&&!el('visualDialog').open&&!deleteDialog.open&&!el('legacyDialog').open){event.preventDefault();if(!busy)el('saveDb').click();}
   });
   el('clearSql').addEventListener('click',()=>setSql(''));
   el('refreshSchema').addEventListener('click',()=>refreshSchema());
@@ -632,6 +632,13 @@
       renderCatalog();updateStorageLabel();refreshActiveDatabase();message('Sessão privada iniciada. Abra um arquivo SQLite, .sq1 ou .sqc legado. Bancos anteriores podem ser exportados em Migrar legado.','ok');
     }catch(error){message('Erro ao inicializar: '+error.message,'error');}finally{setBusy(false);}
   }
+  // Updater never receives database bytes, keys or file handles.
+  globalThis.SQCrazy.UpdateSession=Object.freeze({
+    canPrompt:()=>!!engine&&!busy,
+    canInstall:()=>!!engine&&!busy&&!pending()&&sessions.size===1&&
+      current()?.name==='NovoBanco.sqlite'&&!current()?.handle&&!current()?.encrypted&&
+      engine.inspect().length===0
+  });
   UI.installHelp();updateLineNumbers(); initialize();
   autoSaveTimer=setInterval(retryAutoSave,AUTO_SAVE_INTERVAL);
 })();

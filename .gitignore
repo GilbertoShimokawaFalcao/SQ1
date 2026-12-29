@@ -1,0 +1,20 @@
+# Never publish user databases, encrypted containers or SQLite sidecars.
+*.sq1
+*.sqc
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.db-wal
+*.db-shm
+*.db-journal
+# Explicitly permit the bundled fictional database only.
+!/SQ1.sqlite
+node_modules/
+.env
+.env.*

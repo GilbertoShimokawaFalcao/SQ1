@@ -1,0 +1,6 @@
+# Update hashes describe the exact bytes served by GitHub.
+# Preserve runtime bytes on Windows and Linux (including line endings).
+/index.html -text
+/Modules/** -text
+/Shared/** -text
+/update-manifest.json -text
