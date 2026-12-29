@@ -25,7 +25,7 @@
     addRow:'Insere um novo registro na tabela selecionada.',
     addColumn:'Adiciona uma coluna, sem alterar as colunas existentes.',
     manageColumns:'Inspeciona e altera a estrutura da tabela.',
-    exportTable:'Exporta os dados da tabela para Excel, CSV, JSON ou TXT, sem criptografia.',
+    exportTable:'Exporta uma tabela, todas ou por prefixo, para Excel, CSV, JSON ou TXT; escolha pasta ou download. Sem criptografia.',
     filterColumn:'Escolhe qual coluna será usada para filtrar os registros.',
     filterOperator:'Define a condição do filtro.',
     filterValue:'Valor a procurar na coluna selecionada.',

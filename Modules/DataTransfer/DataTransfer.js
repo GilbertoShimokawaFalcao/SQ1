@@ -1,6 +1,6 @@
 (function(root){
   'use strict';
-  const ns=root.SQCrazy,formats=ns.DataFormats;
+  const ns=root.SQCrazy,formats=ns.DataFormats,batch=ns.BatchExport;
   const el=id=>document.getElementById(id);
   const node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
   function label(parent,text,input){const l=node('label',text);l.append(input);parent.append(l);return input;}
@@ -12,8 +12,71 @@
   class DataTransfer{
     constructor(hooks,visual){this.hooks=hooks;this.visual=visual;
       el('importData').onclick=()=>this.importDialog();
-      el('exportTable').onclick=()=>this.exportDialog([()=>({name:this.visual.table,result:hooks.engine().read('SELECT * FROM '+ns.quoteIdentifier(this.visual.table)+';')})],true);
+      el('visualDialog').addEventListener('cancel',event=>{if(this.exporting)event.preventDefault();});
+      el('exportTable').onclick=()=>this.exportTables();
       el('exportResult').onclick=()=>this.exportDialog(hooks.results().map((r,i)=>()=>({name:'consulta_'+(i+1),result:r})),false);
+    }
+    exportTables(){
+      const engine=this.hooks.engine(),current=this.visual.table,objects=engine.inspect();
+      this.visual.open('Exportar dados',async()=>{
+        if(this.exporting)throw Error('Uma exportação já está em andamento.');
+        if(engine!==this.hooks.engine())throw Error('O banco ativo mudou. Reabra a exportação.');
+        const names=batch.selectTables(engine.inspect(),scope.value,current,prefix.value);
+        if(!names.length)throw Error('Nenhuma tabela corresponde à seleção.');
+        const fmt=format.value,files=batch.filenames(names,fmt),selectedDestination=destination.value,separator=delimiter.value;
+        this.exporting=true;el('closeDialog').disabled=el('cancelDialog').disabled=true;
+        try{
+        if(this.hooks.isProtected?.()&&!await ns.Interaction.confirm('Os arquivos exportados não serão criptografados, inclusive se estiverem em ZIP. Deseja continuar?',{title:'Exportação sem criptografia',confirmText:'Exportar'}))throw Error('Exportação cancelada.');
+        const base=batch.batchName();
+        let folder=null,completed=0,total=0,zip=null;
+        if(selectedDestination==='folder'){
+          try{
+            if(typeof root.showDirectoryPicker!=='function')throw Error('Seu navegador não permite escolher uma pasta. Selecione Download.');
+            const parent=await root.showDirectoryPicker({mode:'readwrite'});
+            folder=await batch.newFolder(parent,base);
+          }catch(error){
+            if(error.name==='AbortError')throw Error('Seleção de pasta cancelada. Nenhum arquivo exportado.');
+            throw Error('Não foi possível escolher a pasta: '+error.message+' Use Download se necessário.');
+          }
+        }else if(names.length>1)zip=new batch.ZipWriter();
+        try{
+          for(let i=0;i<names.length;i++){
+            preview.textContent='Exportando '+(i+1)+' de '+names.length+' · '+names[i];
+            // Yield for the progress label before the synchronous SQLite query.
+            await new Promise(resolve=>setTimeout(resolve,0));
+            const result=engine.read('SELECT * FROM '+ns.quoteIdentifier(names[i])+';');
+            const {data,type}=await batch.encode(result,fmt,separator);
+            if(folder)await batch.writeFile(folder,files[i],data);
+            else if(zip)zip.add(files[i],data);
+            else download(files[i],data,type);
+            completed++;total+=result.values.length;
+          }
+          if(zip)download(base+'.zip',zip.finish(),'application/zip');
+        }catch(error){
+          const msg=folder?completed+' de '+names.length+' arquivo(s) concluídos na pasta '+folder.name+'. ': 'Exportação não concluída. ';
+          throw Error(msg+error.message);
+        }
+        this.hooks.message(completed+' tabela(s) · '+total+' registro(s) '+(folder?'gravados na pasta '+folder.name+'.':'exportados; confira o download.'),'ok');
+        }finally{this.exporting=false;el('closeDialog').disabled=el('cancelDialog').disabled=false;}
+      },'Exportar');
+      const scope=label(this.visual.fields,'Conjunto de dados',select([['current','Tabela selecionada'],['all','Todas as tabelas'],['prefix','Tabelas que começam com…']]));
+      if(!batch.selectTables(objects,'current',current).length)scope.value='all';
+      const prefix=node('input');prefix.placeholder='Ex.: Custos';label(this.visual.fields,'Prefixo do nome (ignora maiúsculas e minúsculas)',prefix);
+      const preview=node('p');preview.className='muted';preview.setAttribute('aria-live','polite');this.visual.fields.append(preview);
+      const format=label(this.visual.fields,'Formato de cada tabela',select([['xlsx','Excel (.xlsx)'],['csv','CSV (.csv)'],['json','JSON (.json)'],['txt','Texto tabulado (.txt)']]));
+      const delimiter=label(this.visual.fields,'Separador CSV',select([[';','Ponto e vírgula (;)'],[',','Vírgula (,)']]));
+      delimiter.parentElement.hidden=true;format.onchange=()=>delimiter.parentElement.hidden=format.value!=='csv';
+      const canChoose=typeof root.showDirectoryPicker==='function';
+      const destination=label(this.visual.fields,'Destino',select([['download','Download (ZIP para várias tabelas)'],...(canChoose?[['folder','Escolher pasta (arquivos separados)']]:[])]));
+      const note=node('p',canChoose?'A opção Escolher pasta cria uma subpasta exclusiva na pasta autorizada.':'O navegador não permite selecionar uma pasta diretamente. Use Download e escolha onde extrair o ZIP.');note.className='muted';this.visual.fields.append(note);
+      const detail=node('p','Exporta todos os registros de cada tabela, independentemente de filtros ou paginação. Não exporta chaves, índices nem a estrutura relacional.');detail.className='muted';this.visual.fields.append(detail);
+      const update=()=>{
+        prefix.parentElement.hidden=scope.value!=='prefix';
+        prefix.required=scope.value==='prefix';
+        const names=batch.selectTables(objects,scope.value,current,prefix.value);
+        preview.textContent=names.length?names.length+' tabela(s): '+names.slice(0,10).join(', ')+(names.length>10?' e mais '+(names.length-10):''):'Nenhuma tabela corresponde à seleção.';
+      };
+      scope.onchange=update;prefix.oninput=update;update();
     }
     exportDialog(sources,table){
       if(!sources.length)return;

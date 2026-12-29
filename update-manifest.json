@@ -3,13 +3,18 @@
   "product": "SQ1",
   "repository": "GilbertoShimokawaFalcao/SQ1",
   "channel": "main",
-  "version": "1.0.4",
-  "notes": "Ordenação de colunas e testes adicionais de integridade.",
+  "version": "1.0.5",
+  "notes": "Exportação de tabela atual, todas ou por prefixo, com destino em pasta ou ZIP.",
   "files": [
     {
+      "path": "Modules/DataTransfer/BatchExport.js",
+      "size": 5571,
+      "sha256": "26a3aa96e86c9b8689ff2e3f611ab647ab34431eb58792fce915feab276fdda8"
+    },
+    {
       "path": "Modules/DataTransfer/DataTransfer.js",
-      "size": 7378,
-      "sha256": "42549887576fec0b187676c4d6cfeae76db0964dcf8f9c2a9dc8172b7bc2f84a"
+      "size": 12623,
+      "sha256": "cc3605d330eae6787318d3dccc12d3970b7c1e8a7a3d4c730c1850756fc45f25"
     },
     {
       "path": "Modules/DatabaseManager/CatalogManager.js",
@@ -18,8 +23,8 @@
     },
     {
       "path": "Modules/DatabaseManager/Interaction.js",
-      "size": 9447,
-      "sha256": "bd09047fd8a35738787f4b8eb62942d57dd972fd015a9555893c535ea82b4fc7"
+      "size": 9489,
+      "sha256": "314078640d38eeeb944060c74f5230547f625fc1fb1f091c90c22bc27e9c7f61"
     },
     {
       "path": "Modules/DatabaseManager/SchemaRelations.js",
@@ -64,7 +69,7 @@
     {
       "path": "Modules/Updater/Version.js",
       "size": 77,
-      "sha256": "9c81ca97ed1a2f55866abccb3d65c214eb9ecea0bac51d47be5f85c2cb7b2009"
+      "sha256": "e71690f12d9087aa46ee39e1917152ffa0e3ecc94094aa25e83257283876033b"
     },
     {
       "path": "Shared/DataFormats/DataFormats.js",
@@ -143,8 +148,8 @@
     },
     {
       "path": "index.html",
-      "size": 14930,
-      "sha256": "d98df2b58fc184af6064a38df187225506e5952610831f54296947ad1b785bc2"
+      "size": 14992,
+      "sha256": "f2f22c65dcccefca11261c0246ddaf2dc682b68fc1010b2f95f6854c5d08f5e5"
     }
   ]
 }

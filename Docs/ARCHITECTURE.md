@@ -9,7 +9,7 @@ Interface independente de domínio, SQLite via SQL.js, sem servidor. Módulos:
 - `Modules/DatabaseManager/script.js`: orquestração da sessão, catálogo em memória, arquivos, ciclo de senha e estado pendente. Snapshots de bancos protegidos inativos permanecem cifrados em memória. Não armazena chaves por instância; solicita a senha ao selecionar uma instância protegida.
 - `Modules/DatabaseManager/CatalogManager.js`: validação de nomes e contratos do catálogo.
 - `Modules/DatabaseManager/VisualEditor.js` e `TableOperations.js`: CRUD, filtros, paginação, clonagem, dependências.
-- `Modules/DataTransfer/DataTransfer.js` e `Shared/DataFormats/DataFormats.js`: conversões tabulares.
+- `Modules/DataTransfer/DataTransfer.js` e `Shared/DataFormats/DataFormats.js`: conversões tabulares. `Modules/DataTransfer/BatchExport.js` centraliza seleção literal, nomes portáteis, ZIP local sem compressão e gravação em subpastas autorizadas.
 
 ## Fluxo de gravação
 

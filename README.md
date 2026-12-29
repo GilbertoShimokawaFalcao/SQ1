@@ -4,7 +4,7 @@
 
 Gerenciador visual de bancos SQLite que funciona diretamente no navegador, sem instalação, servidor ou conexão com a internet. Desenvolvido em HTML, CSS e JavaScript, utiliza o SQLite real por meio do SQL.js (WebAssembly).
 
-**Versão documentada:** 1.0.4 · Interface em português (Brasil).
+**Versão documentada:** 1.0.5 · Interface em português (Brasil).
 
 ## Sumário
 
@@ -141,7 +141,15 @@ Use **Importar dados** para criar uma tabela ou acrescentar registros compatíve
 
 Use cabeçalhos únicos na primeira linha dos formatos tabulares. Limites de importação: 20.000 linhas, 256 colunas e 20 MB. Confira os tipos de dados e a prévia antes de confirmar.
 
-**Exportar dados** exporta a tabela completa; **Exportar resultado** exporta o resultado SQL. **Exportar cópia** é diferente: gera uma cópia completa do banco. Exportações tabulares e área de transferência não herdam a criptografia do banco protegido.
+**Exportar dados** permite escolher a tabela atual, todas as tabelas do banco ativo ou aquelas cujo nome começa com um prefixo (comparação literal sem distinção entre maiúsculas e minúsculas, por exemplo: `Custos`). A prévia informa a quantidade e os nomes das tabelas. A exportação inclui todos os registros, ignorando filtros e paginação da grade. A seleção em lote inclui tabelas, não views; uma view selecionada pode ser exportada individualmente.
+
+Escolha o formato de cada arquivo (Excel, CSV, JSON ou TXT) e o destino:
+- **Download:** uma tabela gera um arquivo; várias tabelas geram um ZIP offline com um arquivo por tabela.
+- **Escolher pasta:** quando o navegador permite, autorize uma pasta de destino. O SQ1 cria uma subpasta exclusiva para o lote, com nomes de arquivos sem colisões, e não substitui exportações anteriores. Se ocorrer uma falha, informa quantos arquivos foram concluídos; os anteriores são mantidos.
+
+O formato ZIP não utiliza compressão e tem limite de 4 GiB; grandes exportações podem consumir bastante RAM. Para lotes grandes, prefira a gravação em pasta. O seletor de pasta depende do navegador e das permissões; quando indisponível, use o download.
+
+**Exportar resultado** continua exportando o resultado SQL. **Exportar cópia** gera uma cópia completa do banco, incluindo o esquema e as restrições. Exportações tabulares, inclusive ZIP, não preservam PK/FK/UNIQUE e não herdam a criptografia do banco protegido; há confirmação antes da exportação.
 
 ## Salvamento e backups
 
