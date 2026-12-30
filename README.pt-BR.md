@@ -2,7 +2,7 @@
   <img src="Resource/SQ1.png" width="96" height="96" alt="Símbolo do SQ1 Free">
 </p>
 
-# SQ1 Free 1.0
+# SQ1 Free 1.1
 
 [English](README.md)
 
@@ -10,11 +10,13 @@ O SQ1 Free é um aplicativo portátil para trabalhar com **bancos SQLite** e **d
 
 ## Baixar e abrir
 
-1. Baixe **SQ1-Free-1.0-win-x64-portatil.zip** na página de [Releases do GitHub](https://github.com/GilbertoShimokawaFalcao/SQ1/releases).
+1. Baixe **SQ1-Free-1.1-win-x64-portatil.zip** na página de [Releases do GitHub](https://github.com/GilbertoShimokawaFalcao/SQ1/releases).
 2. Extraia **todo o ZIP** para uma pasta em que você possa gravar.
 3. Abra **SQ1.exe** na pasta extraída.
 
 O runtime .NET vem no pacote. Mantenha os arquivos auxiliares ao lado do executável. O SQ1 usa a pasta **DB** ao lado do executável para bancos locais e preferências. Preserve essa pasta ao trocar os arquivos do aplicativo. Arquivos vinculados podem ficar em outros locais.
+
+Quando existe uma versão portátil mais nova, aparece **Nova versão disponível** ao lado de **Free**. Clique no aviso para confirmar o download.
 
 ## SQLite
 
