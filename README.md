@@ -2,7 +2,7 @@
   <img src="Resource/SQ1.png" width="96" height="96" alt="SQ1 Free logo">
 </p>
 
-# SQ1 Free 1.1
+# SQ1 Free 1.1.01
 
 [Português (Brasil)](README.pt-BR.md)
 
@@ -10,13 +10,13 @@ SQ1 Free is a portable desktop app for working with **SQLite databases** and **J
 
 ## Download and run
 
-1. Download **SQ1-Free-1.1-win-x64-portatil.zip** from [GitHub Releases](https://github.com/GilbertoShimokawaFalcao/SQ1/releases).
+1. Download **SQ1-Free-1.1.1-win-x64-portatil.zip** from [GitHub Releases](https://github.com/GilbertoShimokawaFalcao/SQ1/releases).
 2. Extract **the entire ZIP** into a folder you can write to.
 3. Open **SQ1.exe** from the extracted folder.
 
 The .NET runtime is included. Keep the other files beside the executable. SQ1 uses the **DB** folder beside the executable for local databases and preferences. Keep that folder when replacing the application files. Linked files can be stored elsewhere.
 
-When a newer portable release is available, **New version available** appears next to **Free**. Click it to confirm the download.
+When a newer portable release is available, **New version available** appears next to **Free**. Click it to back up the DB folder or, if you know where your databases are saved, continue to the download. Confirm that your databases open in the new copy before deleting the old folder.
 
 ## SQLite
 
