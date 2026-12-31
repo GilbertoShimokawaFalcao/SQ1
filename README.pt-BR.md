@@ -4,21 +4,32 @@
   <img src="Resource/SQ1.png" width="96" height="96" alt="Símbolo do SQ1 Free">
 </p>
 
-# SQ1 Free 1.1.02
+# SQ1 Free 1.5.00
 
 [English](README.md)
 
-O SQ1 Free é um aplicativo portátil para trabalhar com **bancos SQLite** e **documentos JSON** no Windows. Edite registros em uma grade, execute consultas SQLite e navegue por coleções JSON na mesma interface.
+O SQ1 Free é um aplicativo portátil para trabalhar com **bancos SQLite e MariaDB** e **documentos JSON e TOON** no Windows. Edite registros em uma grade, execute consultas SQL e navegue por coleções JSON e TOON na mesma interface.
 
-## Novidades da versão 1.1.02
+## Novidades da versão 1.5.00
 
-- Rode o MariaDB localmente com download opcional do motor. Explore tabelas e views em grupos distintos e carregue o exemplo Cybercafé.
-- No SQLite e no MariaDB, use o botão direito para editar ou clonar uma consulta salva ou dê dois cliques na descrição ao lado do editor.
-- Veja a contagem de registros no cabeçalho e edite coleções JSON e TOON em uma grade junto ao payload.
+- Menus dos bancos organizados por conexão, segurança, importação e exportação.
+- Clique com o botão direito na pasta Tabelas para criar tabelas ou abrir o designer de relacionamentos. Tipos de banco agrupados por categoria.
+- BLOBs nativos exibem apenas seu tamanho nos formulários. Todos os tipos binários do MariaDB permanecem disponíveis, sem anexos fragmentados.
+- Insira colunas antes ou depois na ordem de exibição. Dê duplo clique no tipo ou indicador de chave para abrir suas opções.
+- Selecione contas por duplo clique no gerenciador de usuários e consulte permissões de contas internas.
+- Mensagens mais claras para arquivos grandes, valores incompatíveis e limites de colunas ou conexões.
+- Consulte os componentes instalados pelo painel de novidades.
+
+## MariaDB
+
+- Execute o MariaDB localmente com download opcional do motor.
+- Explore tabelas e views em grupos distintos e carregue o exemplo Cybercafé.
+- No SQLite e no MariaDB, edite ou clone consultas salvas pelo menu de contexto ou dê duplo clique na descrição ao lado do editor.
+- Consulte a contagem de registros no cabeçalho das tabelas.
 
 ## Baixar e abrir
 
-1. Baixe **SQ1-Free-1.1.2-win-x64-portatil.zip** na página de [Releases do GitHub](https://github.com/GilbertoShimokawaFalcao/SQ1/releases).
+1. Baixe **SQ1-Free-1.1.5-win-x64-portatil.zip** na página de [Releases do GitHub](https://github.com/GilbertoShimokawaFalcao/SQ1/releases).
 2. Extraia **todo o ZIP** para uma pasta em que você possa gravar.
 3. Abra **SQ1.exe** na pasta extraída.
 
@@ -30,7 +41,7 @@ Quando existe uma versão portátil mais nova, aparece **Nova versão disponíve
 
 ![SQ1 Free com explorador SQLite, grade de registros e editor SQL](Resource/img_1.png)
 
-- Crie, abra ou importe um banco como cópia. Use **Ações do banco** para salvar, escolher um novo destino, exportar um backup ou fechar a conexão. Bancos vinculados podem ser salvos automaticamente. O SQ1 avisa quando há conflito com alterações externas.
+- Crie, abra ou importe um banco como cópia. Use o menu de contexto do banco para salvar, escolher um novo destino, exportar um backup ou fechar a conexão. Bancos vinculados podem ser salvos automaticamente. O SQ1 avisa quando há conflito com alterações externas.
 - Navegue por tabelas, views, triggers, índices e funções. Você pode incluir uma descrição na tabela e abri-la por duplo clique para ler o texto completo. Os menus das tabelas e colunas oferecem ações como renomear, clonar e excluir.
 - Dê duplo clique em uma célula para editar. Ordene por coluna, combine condições de filtro e ajuste o número de registros por página.
 - Use **Chaves** para configurar chaves primárias, únicas ou estrangeiras, inclusive compostas onde houver suporte. Crie índices no menu da coluna. **IDX** indica tabelas e colunas indexadas.
@@ -42,7 +53,9 @@ Quando existe uma versão portátil mais nova, aparece **Nova versão disponíve
 ![Configuração de chave estrangeira com colunas locais, tabela referenciada e ações de atualização e exclusão](Resource/img_4.png)
 </details>
 
-## JSON
+## JSON e TOON
+
+Edite coleções JSON e TOON em uma grade junto ao payload.
 
 ![Uma coleção JSON exibida como grade editável no SQ1 Free](Resource/img_2.png)
 
