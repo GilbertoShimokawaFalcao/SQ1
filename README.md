@@ -4,21 +4,32 @@
   <img src="Resource/SQ1.png" width="96" height="96" alt="SQ1 Free logo">
 </p>
 
-# SQ1 Free 1.1.02
+# SQ1 Free 1.5.00
 
 [Português (Brasil)](README.pt-BR.md)
 
-SQ1 Free is a portable desktop app for working with **SQLite databases** and **JSON documents** on Windows. Edit records in a grid, run SQLite queries and explore JSON collections in the same app.
+SQ1 Free is a portable desktop app for working with **SQLite and MariaDB databases** and **JSON and TOON documents** on Windows. Edit records in a grid, run SQL queries and explore JSON and TOON collections in the same app.
 
-## New in 1.1.02
+## New in 1.5.00
 
-- Run MariaDB locally with an optional engine download. Browse tables and views separately and load the Cybercafé sample.
-- In SQLite and MariaDB, right-click a saved query to edit or clone it, or double-click its description beside the editor.
-- See row counts in table headers and edit JSON and TOON collections in a grid alongside the payload.
+- Database menus organized by connection, security, import and export.
+- Right-click the Tables folder to create tables or open the relationship designer. Database types are grouped by category.
+- Native BLOBs display only their size in forms. All MariaDB binary types remain available, without chunked attachments.
+- Insert columns before or after in the display order. Double-click a type or key badge to open its options.
+- Select accounts by double-clicking in the user manager and view internal account permissions.
+- Clearer messages for large files, incompatible values and column or connection limits.
+- View installed components from the release information panel.
+
+## MariaDB
+
+- Run MariaDB locally with an optional engine download.
+- Browse tables and views separately and load the Cybercafé sample.
+- In SQLite and MariaDB, edit or clone saved queries from the context menu, or double-click their description beside the editor.
+- View row counts in table headers.
 
 ## Download and run
 
-1. Download **SQ1-Free-1.1.2-win-x64-portatil.zip** from [GitHub Releases](https://github.com/GilbertoShimokawaFalcao/SQ1/releases).
+1. Download **SQ1-Free-1.1.5-win-x64-portatil.zip** from [GitHub Releases](https://github.com/GilbertoShimokawaFalcao/SQ1/releases).
 2. Extract **the entire ZIP** into a folder you can write to.
 3. Open **SQ1.exe** from the extracted folder.
 
@@ -30,7 +41,7 @@ When a newer portable release is available, **New version available** appears ne
 
 ![SQ1 Free with the SQLite explorer, record grid and SQL editor](Resource/img_1.png)
 
-- Create, open or import a database as a copy. Use **Database actions** to save, choose a new destination, export a backup or close the connection. Linked databases can save automatically. SQ1 reports conflicts with external changes.
+- Create, open or import a database as a copy. Use the database context menu to save, choose a new destination, export a backup or close the connection. Linked databases can save automatically. SQ1 reports conflicts with external changes.
 - Browse tables, views, triggers, indexes and functions. Add an optional table description and double-click it to read it in full. Table and column menus offer actions such as renaming, cloning and deleting.
 - Double-click a cell to edit it. Sort by column, combine filter conditions and adjust the number of records per page.
 - Use **Keys** to configure primary, unique or foreign keys, including composite keys where supported. Create an index from the column menu. **IDX** marks indexed tables and columns.
@@ -42,7 +53,9 @@ When a newer portable release is available, **New version available** appears ne
 ![Foreign-key settings with local columns, referenced table and update and delete actions](Resource/img_4.png)
 </details>
 
-## JSON
+## JSON and TOON
+
+Edit JSON and TOON collections in a grid alongside the payload.
 
 ![A JSON collection shown as an editable grid in SQ1 Free](Resource/img_2.png)
 
