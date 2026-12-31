@@ -1,16 +1,24 @@
+<p align="center"><img src="Resource/SQL_Champion.png" width="720" alt="SQL Champion"></p>
+
 <p align="center">
   <img src="Resource/SQ1.png" width="96" height="96" alt="Símbolo do SQ1 Free">
 </p>
 
-# SQ1 Free 1.1.01
+# SQ1 Free 1.1.02
 
 [English](README.md)
 
 O SQ1 Free é um aplicativo portátil para trabalhar com **bancos SQLite** e **documentos JSON** no Windows. Edite registros em uma grade, execute consultas SQLite e navegue por coleções JSON na mesma interface.
 
+## Novidades da versão 1.1.02
+
+- Rode o MariaDB localmente com download opcional do motor. Explore tabelas e views em grupos distintos e carregue o exemplo Cybercafé.
+- No SQLite e no MariaDB, use o botão direito para editar ou clonar uma consulta salva ou dê dois cliques na descrição ao lado do editor.
+- Veja a contagem de registros no cabeçalho e edite coleções JSON e TOON em uma grade junto ao payload.
+
 ## Baixar e abrir
 
-1. Baixe **SQ1-Free-1.1.1-win-x64-portatil.zip** na página de [Releases do GitHub](https://github.com/GilbertoShimokawaFalcao/SQ1/releases).
+1. Baixe **SQ1-Free-1.1.2-win-x64-portatil.zip** na página de [Releases do GitHub](https://github.com/GilbertoShimokawaFalcao/SQ1/releases).
 2. Extraia **todo o ZIP** para uma pasta em que você possa gravar.
 3. Abra **SQ1.exe** na pasta extraída.
 
