@@ -4,13 +4,13 @@
   <img src="Resource/SQ1.png" width="96" height="96" alt="Símbolo do SQ1 Free">
 </p>
 
-# SQ1 Free 1.5.00
+# SQ1 Free 1.5.0
 
 [English](README.md)
 
 O SQ1 Free é um aplicativo portátil para trabalhar com **bancos SQLite e MariaDB** e **documentos JSON e TOON** no Windows. Edite registros em uma grade, execute consultas SQL e navegue por coleções JSON e TOON na mesma interface.
 
-## Novidades da versão 1.5.00
+## Novidades da versão 1.5.0
 
 - Menus dos bancos organizados por conexão, segurança, importação e exportação.
 - Clique com o botão direito na pasta Tabelas para criar tabelas ou abrir o designer de relacionamentos. Tipos de banco agrupados por categoria.
