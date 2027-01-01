@@ -4,30 +4,25 @@
   <img src="Resource/SQ1.png" width="96" height="96" alt="Símbolo do SQ1 Free">
 </p>
 
-# SQ1 Free 1.5.1
+# SQ1 Free 1.5.2
 
 [English](README.md)
 
 O SQ1 Free é um aplicativo portátil para trabalhar com **bancos SQLite e MariaDB** e **documentos JSON e TOON** no Windows. Edite registros em uma grade, execute consultas SQL e navegue por coleções JSON e TOON na mesma interface.
 
-## 1.5.1
+## Novidades da versão 1.5.2
 
-Importação CSV/Excel validada em SQLite e MariaDB, extensões BLOB e tooltips de 2 segundos.
+- Editor SQL, consultas salvas e resultados reunidos em um painel recolhível acima da tabela.
+- Tabela, descrição, filtros e registros podem ser recolhidos para liberar espaço. Transições mais rápidas e cores ajustadas nos temas.
+- Resultados SQL têm altura limitada à janela e rolagem própria, com cópia e exportação acessíveis.
+- MariaDB aceita roteiros com DELIMITER e rotinas BEGIN/END. SELECT e CALL exibem múltiplos conjuntos de resultados.
+- Consulte definições de tabelas, views, functions, procedures, triggers, índices e events pelo explorador MariaDB.
 
 ### Correções de bugs
 
-Corrigidos o bloqueio de tipos em tabelas SQLite vazias por dependências não relacionadas e a seleção de credenciais; importações inválidas preservam os dados.
-
-
-## Novidades da versão 1.5.1
-
-- Menus dos bancos organizados por conexão, segurança, importação e exportação.
-- Clique com o botão direito na pasta Tabelas para criar tabelas ou abrir o designer de relacionamentos. Tipos de banco agrupados por categoria.
-- BLOBs nativos exibem apenas seu tamanho nos formulários. Todos os tipos binários do MariaDB permanecem disponíveis, sem anexos fragmentados.
-- Insira colunas antes ou depois na ordem de exibição. Dê duplo clique no tipo ou indicador de chave para abrir suas opções.
-- Selecione contas por duplo clique no gerenciador de usuários e consulte permissões de contas internas.
-- Mensagens mais claras para arquivos grandes, valores incompatíveis e limites de colunas ou conexões.
-- Consulte os componentes instalados pelo painel de novidades.
+- Corrigido o retorno ao início da grade ao confirmar uma edição no SQLite. A posição de leitura é restaurada após a atualização.
+- Erros exibem detalhes do motor ou parser em vermelho. Diagnósticos que podem conter credenciais são ocultados.
+- O explorador MariaDB é atualizado após alterações estruturais, inclusive quando um comando posterior do lote falha.
 
 ## MariaDB
 
@@ -38,7 +33,7 @@ Corrigidos o bloqueio de tipos em tabelas SQLite vazias por dependências não r
 
 ## Baixar e abrir
 
-1. Baixe **SQ1-Free-1.1.5-win-x64-portatil.zip** na página de [Releases do GitHub](https://github.com/GilbertoShimokawaFalcao/SQ1/releases).
+1. Baixe **SQ1-Free-1.5.2-win-x64-portatil.zip** na página de [Releases do GitHub](https://github.com/GilbertoShimokawaFalcao/SQ1/releases).
 2. Extraia **todo o ZIP** para uma pasta em que você possa gravar.
 3. Abra **SQ1.exe** na pasta extraída.
 
