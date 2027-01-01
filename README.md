@@ -4,13 +4,22 @@
   <img src="Resource/SQ1.png" width="96" height="96" alt="SQ1 Free logo">
 </p>
 
-# SQ1 Free 1.5.0
+# SQ1 Free 1.5.1
 
 [Português (Brasil)](README.pt-BR.md)
 
 SQ1 Free is a portable desktop app for working with **SQLite and MariaDB databases** and **JSON and TOON documents** on Windows. Edit records in a grid, run SQL queries and explore JSON and TOON collections in the same app.
 
-## New in 1.5.0
+## 1.5.1
+
+Validated CSV/Excel imports in SQLite and MariaDB, BLOB extensions and 2-second tooltips.
+
+### Bug fixes
+
+Fixed type changes in empty SQLite tables blocked by unrelated dependencies and clarified credential selection; invalid imports preserve data.
+
+
+## New in 1.5.1
 
 - Database menus organized by connection, security, import and export.
 - Right-click the Tables folder to create tables or open the relationship designer. Database types are grouped by category.
